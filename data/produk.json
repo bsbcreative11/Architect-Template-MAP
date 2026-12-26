@@ -1,0 +1,845 @@
+{
+ "kategori": [
+  {
+   "id": "pvc-foam-board",
+   "nama": "PVC Foam Board",
+   "area": "Interior",
+   "deskripsi": "Lembaran PVC anti rayap dan tahan air untuk furnitur, partisi, reklame, dan ukiran CNC.",
+   "video": "",
+   "produk": [
+    {
+     "kode": "PVC WHITE",
+     "nama": "PVC Foam Board White",
+     "ukuran": "1220 x 2440 mm; tebal 3, 5, 6, 9, 10, 12, 15, 18, 20 mm; densitas 0,55 g/cm³"
+    },
+    {
+     "kode": "PVC IVORY",
+     "nama": "PVC Foam Board Ivory",
+     "ukuran": "1220 x 2440 mm; tebal 3, 5, 6, 8, 9, 10, 12, 15, 18 mm; densitas 0,66 g/cm³"
+    }
+   ]
+  },
+  {
+   "id": "uv-board",
+   "nama": "UV Board",
+   "area": "Interior",
+   "deskripsi": "Papan dekoratif motif marmer dengan lapisan UV yang mengkilap.",
+   "video": "",
+   "produk": [
+    {
+     "kode": "MAP UB 04",
+     "nama": "UV Marmer",
+     "ukuran": "122 x 244 cm; tebal 0,3 cm"
+    },
+    {
+     "kode": "MAP UB 06",
+     "nama": "UV Marmer",
+     "ukuran": "122 x 244 cm; tebal 0,3 cm"
+    },
+    {
+     "kode": "MAP UB 07",
+     "nama": "UV Marmer",
+     "ukuran": "122 x 244 cm; tebal 0,3 cm"
+    },
+    {
+     "kode": "MAP UB 53 P",
+     "nama": "UV Marmer",
+     "ukuran": "122 x 244 cm; tebal 0,3 cm"
+    }
+   ]
+  },
+  {
+   "id": "wpb-40",
+   "nama": "Wall Panel Board 40 cm",
+   "area": "Interior",
+   "deskripsi": "Panel dinding lebar 40 cm, finishing doff.",
+   "video": "",
+   "produk": [
+    {
+     "kode": "MAP WPB 401",
+     "nama": "Doff",
+     "ukuran": "40 x 300 x 0,8 cm"
+    },
+    {
+     "kode": "MAP WPB 408",
+     "nama": "Doff",
+     "ukuran": "40 x 300 x 0,8 cm"
+    },
+    {
+     "kode": "MAP WPB 409",
+     "nama": "Doff",
+     "ukuran": "40 x 300 x 0,8 cm"
+    },
+    {
+     "kode": "MAP WPB 412",
+     "nama": "Doff",
+     "ukuran": "40 x 300 x 0,8 cm"
+    },
+    {
+     "kode": "MAP WPB 4601",
+     "nama": "Doff",
+     "ukuran": "40 x 295 x 0,7 cm"
+    },
+    {
+     "kode": "MAP WPB 4603",
+     "nama": "Doff",
+     "ukuran": "40 x 295 x 0,7 cm"
+    },
+    {
+     "kode": "MAP WPB 4611",
+     "nama": "Doff",
+     "ukuran": "40 x 295 x 0,7 cm"
+    },
+    {
+     "kode": "MAP WPB 4612",
+     "nama": "Doff",
+     "ukuran": "40 x 295 x 0,7 cm"
+    },
+    {
+     "kode": "MAP WPB 4614",
+     "nama": "Doff",
+     "ukuran": "40 x 295 x 0,7 cm"
+    }
+   ]
+  },
+  {
+   "id": "wpb-60",
+   "nama": "Wall Panel Board 60 cm",
+   "area": "Interior",
+   "deskripsi": "Panel dinding lebar 60 cm, finishing doff.",
+   "video": "",
+   "produk": [
+    {
+     "kode": "MAP WPB A04",
+     "nama": "Doff",
+     "ukuran": "60 x 300 x 0,8 cm"
+    },
+    {
+     "kode": "MAP WPB A08",
+     "nama": "Doff",
+     "ukuran": "60 x 300 x 0,8 cm"
+    },
+    {
+     "kode": "MAP WPB S02",
+     "nama": "Doff",
+     "ukuran": "60 x 300 x 0,8 cm"
+    },
+    {
+     "kode": "MAP WPB W01",
+     "nama": "Doff",
+     "ukuran": "60 x 300 x 0,8 cm"
+    },
+    {
+     "kode": "MAP WPB 6801",
+     "nama": "Doff",
+     "ukuran": "60 x 290 x 0,8 cm"
+    },
+    {
+     "kode": "MAP WPB 6811",
+     "nama": "Doff",
+     "ukuran": "60 x 290 x 0,8 cm"
+    },
+    {
+     "kode": "MAP WPB 6812",
+     "nama": "Doff",
+     "ukuran": "60 x 290 x 0,8 cm"
+    },
+    {
+     "kode": "MAP WPB 6813",
+     "nama": "Doff",
+     "ukuran": "60 x 290 x 0,8 cm"
+    }
+   ]
+  },
+  {
+   "id": "wpc-wall-panel",
+   "nama": "WPC Wall Panel",
+   "area": "Interior",
+   "deskripsi": "Panel dinding WPC dengan beragam warna dan motif.",
+   "video": "",
+   "produk": [
+    {
+     "kode": "MAP WP 15 A",
+     "nama": "Antique Mahogany",
+     "ukuran": "16 x 290 x 2,2 cm"
+    },
+    {
+     "kode": "MAP WP 22 A",
+     "nama": "Natural Almond",
+     "ukuran": "16 x 290 x 2,2 cm"
+    },
+    {
+     "kode": "MAP WP 203",
+     "nama": "Royal Walnut",
+     "ukuran": "15,8 x 290 x 0,8 cm"
+    },
+    {
+     "kode": "MAP WP 208",
+     "nama": "Natural Oak",
+     "ukuran": "15,8 x 290 x 0,8 cm"
+    },
+    {
+     "kode": "MAP WP 214",
+     "nama": "Smoky Ash Grey",
+     "ukuran": "15,8 x 290 x 0,8 cm"
+    },
+    {
+     "kode": "MAP WP 222",
+     "nama": "Natural Almond",
+     "ukuran": "15,8 x 290 x 0,8 cm"
+    },
+    {
+     "kode": "MAP WP 04 B",
+     "nama": "Staled Gray",
+     "ukuran": "16,8 x 290 x 2,35 cm"
+    },
+    {
+     "kode": "MAP WP 05 B",
+     "nama": "Black Obsidian",
+     "ukuran": "16,8 x 290 x 2,35 cm"
+    },
+    {
+     "kode": "MAP WP 17 B",
+     "nama": "Mahogany",
+     "ukuran": "16,8 x 290 x 2,35 cm"
+    },
+    {
+     "kode": "MAP WP 23 B",
+     "nama": "Juniper",
+     "ukuran": "16,8 x 290 x 2,35 cm"
+    },
+    {
+     "kode": "MAP WP 1002 B",
+     "nama": "Oxford Cherry",
+     "ukuran": "16,8 x 290 x 2,35 cm"
+    },
+    {
+     "kode": "MAP WP 03 C",
+     "nama": "Sunset Amber",
+     "ukuran": "17 x 300 x 2,4 cm"
+    },
+    {
+     "kode": "MAP WP 12 C",
+     "nama": "Linen Cream",
+     "ukuran": "17 x 300 x 2,4 cm"
+    },
+    {
+     "kode": "MAP WP 18 C",
+     "nama": "Cocoa Bark",
+     "ukuran": "17 x 300 x 2,4 cm"
+    },
+    {
+     "kode": "MAP WP 19 C",
+     "nama": "Misty Taupe",
+     "ukuran": "17 x 300 x 2,4 cm"
+    },
+    {
+     "kode": "MAP WP 26 C",
+     "nama": "Ruby Redwood",
+     "ukuran": "17 x 300 x 2,4 cm"
+    },
+    {
+     "kode": "MAP WP 28 C",
+     "nama": "Butterscotch Maple",
+     "ukuran": "17 x 300 x 2,4 cm"
+    },
+    {
+     "kode": "MAP WP 7102",
+     "nama": "Hella Grey",
+     "ukuran": "16,8 x 290 x 2,3 cm"
+    },
+    {
+     "kode": "MAP WP 7104",
+     "nama": "Light Ivory",
+     "ukuran": "16,8 x 290 x 2,3 cm"
+    },
+    {
+     "kode": "MAP WP 7106",
+     "nama": "Aqua Blue",
+     "ukuran": "16,8 x 290 x 2,3 cm"
+    },
+    {
+     "kode": "MAP WP 7112",
+     "nama": "Light Pink",
+     "ukuran": "16,8 x 290 x 2,3 cm"
+    }
+   ]
+  },
+  {
+   "id": "pvc-wall-panel",
+   "nama": "PVC Wall Panel",
+   "area": "Interior",
+   "deskripsi": "Panel dinding PVC.",
+   "video": "",
+   "produk": [
+    {
+     "kode": "MAP WP 301",
+     "nama": "PVC Wall Panel",
+     "ukuran": "30 x 290 x 0,9 cm"
+    },
+    {
+     "kode": "MAP WP 302",
+     "nama": "PVC Wall Panel",
+     "ukuran": "30 x 290 x 0,9 cm"
+    },
+    {
+     "kode": "MAP WP 303",
+     "nama": "PVC Wall Panel",
+     "ukuran": "30 x 290 x 0,9 cm"
+    },
+    {
+     "kode": "MAP WP 304",
+     "nama": "PVC Wall Panel",
+     "ukuran": "30 x 290 x 0,9 cm"
+    },
+    {
+     "kode": "MAP WP 305",
+     "nama": "PVC Wall Panel",
+     "ukuran": "30 x 290 x 0,9 cm"
+    },
+    {
+     "kode": "MAP WP 306",
+     "nama": "PVC Wall Panel",
+     "ukuran": "30 x 290 x 0,9 cm"
+    },
+    {
+     "kode": "MAP WP 307",
+     "nama": "PVC Wall Panel",
+     "ukuran": "30 x 290 x 0,9 cm"
+    }
+   ]
+  },
+  {
+   "id": "list-wall-panel",
+   "nama": "List Wall Panel",
+   "area": "Interior",
+   "deskripsi": "List pelengkap wall panel.",
+   "video": "",
+   "produk": [
+    {
+     "kode": "LWP 03 C",
+     "nama": "Sunset Amber",
+     "ukuran": "2,5 x 2,5 x 300 cm"
+    },
+    {
+     "kode": "LWP 04 B",
+     "nama": "Slate Grey",
+     "ukuran": "2,5 x 2,5 x 290 cm"
+    },
+    {
+     "kode": "LWP 12 C",
+     "nama": "Linen Cream",
+     "ukuran": "2,5 x 2,5 x 300 cm"
+    },
+    {
+     "kode": "LWP 15 A",
+     "nama": "Antique Mahogany",
+     "ukuran": "2,5 x 2,5 x 290 cm"
+    },
+    {
+     "kode": "LWP 17 B",
+     "nama": "Mahogany",
+     "ukuran": "2,5 x 2,5 x 290 cm"
+    },
+    {
+     "kode": "LWP 18 C",
+     "nama": "Cocoa Bark",
+     "ukuran": "2,5 x 2,5 x 300 cm"
+    },
+    {
+     "kode": "LWP 19 C",
+     "nama": "Misty Taupe",
+     "ukuran": "2,5 x 2,5 x 300 cm"
+    },
+    {
+     "kode": "LWP 22 A",
+     "nama": "Natural Almond",
+     "ukuran": "2,5 x 2,5 x 290 cm"
+    },
+    {
+     "kode": "LWP 23 B",
+     "nama": "Juniper",
+     "ukuran": "2,5 x 2,5 x 290 cm"
+    },
+    {
+     "kode": "LWP 26 C",
+     "nama": "Ruby Redwood",
+     "ukuran": "2,5 x 2,5 x 300 cm"
+    },
+    {
+     "kode": "LWP 28 C",
+     "nama": "Butterscotch Maple",
+     "ukuran": "2,5 x 2,5 x 300 cm"
+    },
+    {
+     "kode": "LWP 1002 B",
+     "nama": "Oxford Cherry",
+     "ukuran": "2,5 x 2,5 x 290 cm"
+    },
+    {
+     "kode": "LWP 7102",
+     "nama": "Helia Grey",
+     "ukuran": "2,5 x 2,5 x 290 cm"
+    },
+    {
+     "kode": "LWP 7104",
+     "nama": "Light Ivory",
+     "ukuran": "2,5 x 2,5 x 290 cm"
+    },
+    {
+     "kode": "LWP 7106",
+     "nama": "Aqua Blue",
+     "ukuran": "2,5 x 2,5 x 290 cm"
+    },
+    {
+     "kode": "LWP 7112",
+     "nama": "Light Pink",
+     "ukuran": "2,5 x 2,5 x 290 cm"
+    }
+   ]
+  },
+  {
+   "id": "list-moulding",
+   "nama": "List Moulding",
+   "area": "Interior",
+   "deskripsi": "List dekoratif untuk tepi dan sudut ruangan.",
+   "video": "",
+   "produk": [
+    {
+     "kode": "MAP LP 01",
+     "nama": "List Moulding",
+     "ukuran": "tinggi 1,3 x lebar 2,5 x panjang 290 cm"
+    },
+    {
+     "kode": "MAP LP 02",
+     "nama": "List Moulding",
+     "ukuran": "tinggi 1,4 x lebar 2,5 x panjang 290 cm"
+    },
+    {
+     "kode": "MAP LP 03",
+     "nama": "List Moulding",
+     "ukuran": "tinggi 2 x lebar 4 x panjang 290 cm"
+    },
+    {
+     "kode": "MAP LP 04",
+     "nama": "List Moulding",
+     "ukuran": "tinggi 2 x lebar 4 x panjang 290 cm"
+    },
+    {
+     "kode": "MAP LP 05",
+     "nama": "List Moulding",
+     "ukuran": "tinggi 2,5 x lebar 6 x panjang 290 cm"
+    },
+    {
+     "kode": "MAP LP 06",
+     "nama": "List Moulding",
+     "ukuran": "tinggi 2,2 x lebar 6 x panjang 290 cm"
+    }
+   ]
+  },
+  {
+   "id": "wpc-hollow",
+   "nama": "WPC Hollow Outdoor",
+   "area": "Eksterior",
+   "deskripsi": "Hollow WPC untuk partisi luar ruangan.",
+   "video": "",
+   "produk": [
+    {
+     "kode": "MAP WHO 01",
+     "nama": "Coffee",
+     "ukuran": "5 x 5 x 290 cm"
+    },
+    {
+     "kode": "MAP WHO 02",
+     "nama": "Walnut",
+     "ukuran": "5 x 5 x 290 cm"
+    },
+    {
+     "kode": "MAP WHO 03",
+     "nama": "Black",
+     "ukuran": "5 x 5 x 290 cm"
+    },
+    {
+     "kode": "MAP WHO 04",
+     "nama": "Cherry",
+     "ukuran": "5 x 5 x 290 cm"
+    },
+    {
+     "kode": "MAP WHOT 01",
+     "nama": "Coffee",
+     "ukuran": "5 x 5 x 290 cm"
+    },
+    {
+     "kode": "MAP WHOT 02",
+     "nama": "Walnut",
+     "ukuran": "5 x 5 x 290 cm"
+    },
+    {
+     "kode": "MAP WHOT 03",
+     "nama": "Black",
+     "ukuran": "5 x 5 x 290 cm"
+    },
+    {
+     "kode": "MAP WHOT 04",
+     "nama": "Cherry",
+     "ukuran": "5 x 5 x 290 cm"
+    }
+   ]
+  },
+  {
+   "id": "wpc-decking",
+   "nama": "WPC Decking",
+   "area": "Eksterior",
+   "deskripsi": "Lantai luar ruangan untuk teras, balkon, dan area kolam.",
+   "video": "",
+   "produk": [
+    {
+     "kode": "MAP MD 1101",
+     "nama": "Teak (Lurus)",
+     "ukuran": "14 x 290 x 2,5 cm"
+    },
+    {
+     "kode": "MAP MD 1102",
+     "nama": "Red Wood (Lurus)",
+     "ukuran": "14 x 290 x 2,5 cm"
+    },
+    {
+     "kode": "MAP MD 1103",
+     "nama": "Dark Brown (Lurus)",
+     "ukuran": "14 x 290 x 2,5 cm"
+    },
+    {
+     "kode": "MAP MD 1104",
+     "nama": "Light Brown (Lurus)",
+     "ukuran": "14 x 290 x 2,5 cm"
+    },
+    {
+     "kode": "MAP MD 1105",
+     "nama": "Charcoal (Lurus)",
+     "ukuran": "14 x 290 x 2,5 cm"
+    },
+    {
+     "kode": "MAP MD 1201",
+     "nama": "Teak (Serat Kayu)",
+     "ukuran": "14 x 290 x 2,5 cm"
+    },
+    {
+     "kode": "MAP MD 1202",
+     "nama": "Red Wood (Serat Kayu)",
+     "ukuran": "14 x 290 x 2,5 cm"
+    },
+    {
+     "kode": "MAP MD 1203",
+     "nama": "Dark Brown (Serat Kayu)",
+     "ukuran": "14 x 290 x 2,5 cm"
+    },
+    {
+     "kode": "MAP MD 1204",
+     "nama": "Light Brown (Serat Kayu)",
+     "ukuran": "14 x 290 x 2,5 cm"
+    },
+    {
+     "kode": "MAP MD 1205",
+     "nama": "Charcoal (Serat Kayu)",
+     "ukuran": "14 x 290 x 2,5 cm"
+    },
+    {
+     "kode": "MAP WS 01",
+     "nama": "Dark Brown",
+     "ukuran": "50 x 50 x 2950 mm"
+    },
+    {
+     "kode": "MAP WS 02",
+     "nama": "Light Brown",
+     "ukuran": "50 x 50 x 2950 mm"
+    },
+    {
+     "kode": "MAP WS 04",
+     "nama": "Red Wood",
+     "ukuran": "50 x 50 x 2950 mm"
+    },
+    {
+     "kode": "MAP WS 05",
+     "nama": "Teak",
+     "ukuran": "50 x 50 x 2950 mm"
+    },
+    {
+     "kode": "MAP WS 06",
+     "nama": "Charcoal",
+     "ukuran": "50 x 50 x 2950 mm"
+    }
+   ]
+  },
+  {
+   "id": "wpc-cladding",
+   "nama": "WPC Cladding",
+   "area": "Eksterior",
+   "deskripsi": "Pelapis dinding luar ruangan.",
+   "video": "",
+   "produk": [
+    {
+     "kode": "MAP WPO 01",
+     "nama": "Dark Coffee",
+     "ukuran": "219 x 2900 x 26 mm"
+    },
+    {
+     "kode": "MAP WPO 02",
+     "nama": "Light Coffee",
+     "ukuran": "219 x 2900 x 26 mm"
+    },
+    {
+     "kode": "MAP WPO 04",
+     "nama": "Redwood",
+     "ukuran": "219 x 2900 x 26 mm"
+    },
+    {
+     "kode": "MAP WPO 05",
+     "nama": "Teak",
+     "ukuran": "219 x 2900 x 26 mm"
+    },
+    {
+     "kode": "MAP WPO 06",
+     "nama": "Charcoal",
+     "ukuran": "219 x 2900 x 26 mm"
+    }
+   ]
+  },
+  {
+   "id": "spc-floor",
+   "nama": "SPC Floor",
+   "area": "Interior",
+   "deskripsi": "Lantai komposit batu kapur dan plastik yang tahan air dan mudah dipasang.",
+   "video": "",
+   "produk": [
+    {
+     "kode": "MF 001",
+     "nama": "Antique Oak",
+     "ukuran": "183 x 1220 mm; tebal 5,5 mm"
+    },
+    {
+     "kode": "MF 002",
+     "nama": "Dark Walnut",
+     "ukuran": "183 x 1220 mm; tebal 5,5 mm"
+    },
+    {
+     "kode": "MF 003",
+     "nama": "Marble Grey",
+     "ukuran": "183 x 1220 mm; tebal 5,5 mm"
+    },
+    {
+     "kode": "MF 004",
+     "nama": "Teak Brown",
+     "ukuran": "183 x 1220 mm; tebal 5,5 mm"
+    },
+    {
+     "kode": "MF 005",
+     "nama": "Cocoa Brown",
+     "ukuran": "183 x 1220 mm; tebal 5,5 mm"
+    },
+    {
+     "kode": "MF 006",
+     "nama": "Ebony",
+     "ukuran": "183 x 1220 mm; tebal 5,5 mm"
+    },
+    {
+     "kode": "MF 007",
+     "nama": "Excellent White",
+     "ukuran": "183 x 1220 mm; tebal 5,5 mm"
+    },
+    {
+     "kode": "MF 008",
+     "nama": "Cherry Red",
+     "ukuran": "183 x 1220 mm; tebal 5,5 mm"
+    },
+    {
+     "kode": "MF 009",
+     "nama": "Candy Yellow",
+     "ukuran": "183 x 1220 mm; tebal 5,5 mm"
+    },
+    {
+     "kode": "MF 010",
+     "nama": "Tudor Oak",
+     "ukuran": "183 x 1220 mm; tebal 5,5 mm"
+    },
+    {
+     "kode": "MF 011",
+     "nama": "Havana Brown",
+     "ukuran": "183 x 1220 mm; tebal 5,5 mm"
+    },
+    {
+     "kode": "MF 012",
+     "nama": "Graphite Brown",
+     "ukuran": "183 x 1220 mm; tebal 5,5 mm"
+    },
+    {
+     "kode": "MF 013",
+     "nama": "Weathered Oak",
+     "ukuran": "183 x 1220 mm; tebal 5,5 mm"
+    },
+    {
+     "kode": "MF 014",
+     "nama": "Bamboo Oak",
+     "ukuran": "183 x 1220 mm; tebal 5,5 mm"
+    },
+    {
+     "kode": "MF 1701",
+     "nama": "Desert Rock",
+     "ukuran": "300 x 600 mm; tebal 4 mm"
+    },
+    {
+     "kode": "MF 1702",
+     "nama": "Grey Concrete",
+     "ukuran": "300 x 600 mm; tebal 4 mm"
+    },
+    {
+     "kode": "MF 1703",
+     "nama": "Silver Stone",
+     "ukuran": "300 x 600 mm; tebal 4 mm"
+    }
+   ]
+  },
+  {
+   "id": "vinyl",
+   "nama": "Vinyl",
+   "area": "Interior",
+   "deskripsi": "Lantai vinyl motif kayu dan batu.",
+   "video": "",
+   "produk": [
+    {
+     "kode": "01Y",
+     "nama": "Butternut Wood",
+     "ukuran": "152,4 x 914,4 mm; tebal 2 mm"
+    },
+    {
+     "kode": "02Y",
+     "nama": "Candy Brown",
+     "ukuran": "152,4 x 914,4 mm; tebal 2 mm"
+    },
+    {
+     "kode": "03Y",
+     "nama": "Coconut Oak",
+     "ukuran": "152,4 x 914,4 mm; tebal 2 mm"
+    },
+    {
+     "kode": "04Y",
+     "nama": "Ebony Coast",
+     "ukuran": "152,4 x 914,4 mm; tebal 2 mm"
+    },
+    {
+     "kode": "05Y",
+     "nama": "Exclusive Gray",
+     "ukuran": "152,4 x 914,4 mm; tebal 2 mm"
+    },
+    {
+     "kode": "06Y",
+     "nama": "Salak Brown",
+     "ukuran": "152,4 x 914,4 mm; tebal 2 mm"
+    },
+    {
+     "kode": "07Y",
+     "nama": "Granite Grey",
+     "ukuran": "152,4 x 914,4 mm; tebal 2 mm"
+    },
+    {
+     "kode": "08Y",
+     "nama": "Platinum Grey",
+     "ukuran": "152,4 x 914,4 mm; tebal 2 mm"
+    },
+    {
+     "kode": "09Y",
+     "nama": "Rose Beige",
+     "ukuran": "152,4 x 914,4 mm; tebal 2 mm"
+    },
+    {
+     "kode": "10Y",
+     "nama": "Rustique Brown",
+     "ukuran": "152,4 x 914,4 mm; tebal 2 mm"
+    },
+    {
+     "kode": "11Y",
+     "nama": "Red Mahogany",
+     "ukuran": "152,4 x 914,4 mm; tebal 2 mm"
+    },
+    {
+     "kode": "12Y",
+     "nama": "Solar Yellow",
+     "ukuran": "152,4 x 914,4 mm; tebal 2 mm"
+    },
+    {
+     "kode": "13Y",
+     "nama": "Stone Grey",
+     "ukuran": "609,6 x 304,8 mm; tebal 3 mm"
+    },
+    {
+     "kode": "14Y",
+     "nama": "Industrial Grey",
+     "ukuran": "609,6 x 304,8 mm; tebal 3 mm"
+    }
+   ]
+  },
+  {
+   "id": "plint-lantai",
+   "nama": "Plint Lantai",
+   "area": "Interior",
+   "deskripsi": "Plint untuk merapikan pertemuan lantai dan dinding.",
+   "video": "",
+   "produk": [
+    {
+     "kode": "MPL 102",
+     "nama": "Walnut Classic",
+     "ukuran": "10 x 240 x 0,1 cm"
+    },
+    {
+     "kode": "MPL 104",
+     "nama": "White Snow",
+     "ukuran": "10 x 240 x 0,1 cm"
+    },
+    {
+     "kode": "MPL 106",
+     "nama": "Rosewood Dark",
+     "ukuran": "10 x 240 x 0,1 cm"
+    },
+    {
+     "kode": "MPL 109",
+     "nama": "Red Teak Flame",
+     "ukuran": "10 x 240 x 0,1 cm"
+    },
+    {
+     "kode": "MPL 114",
+     "nama": "Golden Maple",
+     "ukuran": "10 x 240 x 0,1 cm"
+    },
+    {
+     "kode": "MPL 115",
+     "nama": "Matte Black Stone",
+     "ukuran": "10 x 240 x 0,1 cm"
+    },
+    {
+     "kode": "MPL 117",
+     "nama": "Honey Oak",
+     "ukuran": "10 x 240 x 0,1 cm"
+    },
+    {
+     "kode": "MPL 121",
+     "nama": "Natural Oak",
+     "ukuran": "10 x 240 x 0,1 cm"
+    },
+    {
+     "kode": "MPL 122",
+     "nama": "Urban Grey",
+     "ukuran": "10 x 240 x 0,1 cm"
+    },
+    {
+     "kode": "MPL 123",
+     "nama": "Ash Brown",
+     "ukuran": "10 x 240 x 0,1 cm"
+    },
+    {
+     "kode": "MPL 124",
+     "nama": "Silver Brushed Steel",
+     "ukuran": "10 x 240 x 0,1 cm"
+    }
+   ]
+  }
+ ]
+}
