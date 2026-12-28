@@ -1,9 +1,9 @@
 # MAP Showcase
 
 Semua file satu produk ada di `assets/id-kategori/KODE-PRODUK/`
-(contoh `assets/wpc-wall-panel/MAP-WP-15-A/`):
+(contoh `assets/wpc-wall-panel/WP-15-A/`):
 
-Nama file memakai kode produk (contoh `MAP-WP-15-A`):
+Nama file memakai kode produk (contoh `WP-15-A`):
 
 - `KODE.jpg`, tambahan `KODE-2.jpg` sampai `KODE-4.jpg`
 - `KODE-tekstur.jpg` atau `.png`
