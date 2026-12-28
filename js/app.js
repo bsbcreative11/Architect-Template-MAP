@@ -32,6 +32,8 @@ const kartuKategori = k => el("a", { class: "kartu", href: `#/kategori/${k.id}` 
   gambar([`assets/foto/${k.id}.jpg`, foto(k.produk[0].kode)], k.nama),
   el("span", { class: "isi" }, el("strong", {}, k.nama), el("small", {}, `${k.area} • ${k.produk.length} produk`)));
 
+const grupKategori = () => [...new Set(data.kategori.map(k => k.grup))].map(g => [g, data.kategori.filter(k => k.grup === g)]);
+
 function beranda() {
   const total = data.kategori.reduce((n, k) => n + k.produk.length, 0);
   const angka = [[total, "Varian produk"], [data.kategori.length, "Kategori"], [info.cabang.length, "Cabang"]];
@@ -41,7 +43,8 @@ function beranda() {
       el("p", {}, info.slogan),
       el("div", { class: "aksi" }, el("a", { class: "btn", href: "#/katalog" }, "Lihat Katalog"), el("a", { class: "btn garis", href: "#/cabang" }, "Hubungi Cabang")),
       el("div", { class: "angka" }, angka.map(([n, t]) => el("div", {}, el("b", {}, String(n)), el("span", {}, t)))))),
-    el("section", { class: "wadah" }, el("h2", {}, "Kategori Produk"), el("div", { class: "grid" }, data.kategori.map(kartuKategori))),
+    el("section", { class: "wadah" }, el("h2", {}, "Kategori Produk"), grupKategori().map(([g, daftar]) =>
+      el("div", { class: "grup" }, el("h3", {}, g), el("div", { class: "grid" }, daftar.map(kartuKategori))))),
     info.video_profil && el("section", { class: "wadah" }, youtube(info.video_profil)),
   ];
 }
@@ -57,7 +60,7 @@ function katalog(id) {
   };
   const input = el("input", { type: "search", placeholder: "Cari kode atau warna…", "aria-label": "Cari produk", value: cari, oninput: e => { cari = e.target.value; isi(); } });
   const pilih = el("select", { "aria-label": "Kategori", onchange: e => location.hash = e.target.value ? `#/kategori/${e.target.value}` : "#/katalog" },
-    el("option", { value: "" }, "Semua kategori"), data.kategori.map(c => el("option", { value: c.id }, c.nama)));
+    el("option", { value: "" }, "Semua kategori"), grupKategori().map(([g, daftar]) => el("optgroup", { label: g }, daftar.map(c => el("option", { value: c.id }, c.nama)))));
   pilih.value = k ? k.id : "";
   isi();
   return [el("section", { class: "wadah" }, k && merek(k), el("h2", {}, k ? k.nama : "Katalog Produk"),
