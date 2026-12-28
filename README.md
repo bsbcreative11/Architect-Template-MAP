@@ -8,5 +8,6 @@ Nama file memakai kode produk, spasi diganti "-" (contoh `MAP-WP-15-A`).
 - Foto kategori (opsional): `assets/foto/id-kategori.jpg`
 - Deskripsi, spesifikasi, keunggulan, aplikasi: `data/produk.json`
   (`deskripsi` produk yang kosong memakai deskripsi kategori)
+- Logo: `assets/logo/`, dipilih lewat `"logo"` di `data/produk.json`
 - Video: isi ID YouTube pada `"video"`
 - Kontak dan cabang: `data/info.json`

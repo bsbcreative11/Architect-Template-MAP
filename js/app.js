@@ -22,13 +22,15 @@ function gambar(sumber, teks, tag = "span", attr = {}) {
 const foto = kode => `assets/foto/${slug(kode)}.jpg`;
 const tekstur = kode => `assets/tekstur/${slug(kode)}.jpg`;
 
+const merek = k => k.logo && el("img", { class: "merek", src: `assets/logo/${k.logo}.png`, alt: "Logo " + k.nama });
+
 const kartuProduk = (k, p) => el("a", { class: "kartu", href: `#/produk/${k.id}/${slug(p.kode)}` },
   gambar([foto(p.kode), tekstur(p.kode)], p.kode),
   el("span", { class: "isi" }, el("strong", {}, p.kode), el("small", {}, p.nama)));
 
 const kartuKategori = k => el("a", { class: "kartu", href: `#/kategori/${k.id}` },
   gambar([`assets/foto/${k.id}.jpg`, foto(k.produk[0].kode)], k.nama),
-  el("span", { class: "isi" }, el("strong", {}, k.nama), el("small", {}, `${k.area} • ${k.produk.length} produk`)));
+  el("span", { class: "isi" }, merek(k), el("strong", {}, k.nama), el("small", {}, `${k.area} • ${k.produk.length} produk`)));
 
 function beranda() {
   const total = data.kategori.reduce((n, k) => n + k.produk.length, 0);
@@ -58,7 +60,7 @@ function katalog(id) {
     el("option", { value: "" }, "Semua kategori"), data.kategori.map(c => el("option", { value: c.id }, c.nama)));
   pilih.value = k ? k.id : "";
   isi();
-  return [el("section", { class: "wadah" }, el("h2", {}, k ? k.nama : "Katalog Produk"),
+  return [el("section", { class: "wadah" }, k && merek(k), el("h2", {}, k ? k.nama : "Katalog Produk"),
     k && el("p", { class: "redup" }, k.deskripsi), el("div", { class: "alat" }, input, pilih), grid)];
 }
 
@@ -111,7 +113,7 @@ function produk(id, kode) {
     el("p", { class: "jejak" }, el("a", { href: "#/katalog" }, "Katalog"), " / ", el("a", { href: `#/kategori/${k.id}` }, k.nama), " / " + p.kode),
     el("div", { class: "detail" },
       el("div", {}, panggung, tab, blok("Tekstur", contoh)),
-      el("div", {}, el("span", { class: "label" }, k.nama), el("h1", {}, p.nama), el("p", { class: "redup" }, p.kode),
+      el("div", {}, merek(k), el("span", { class: "label" }, k.nama), el("h1", {}, p.nama), el("p", { class: "redup" }, p.kode),
         blok("Deskripsi", el("p", {}, p.deskripsi || k.deskripsi)),
         blok("Spesifikasi", el("table", {}, el("tbody", {}, Object.entries(spek).map(([a, b]) => el("tr", {}, el("td", {}, a), el("td", {}, b)))))),
         k.keunggulan.length > 0 && blok("Keunggulan", daftar(k.keunggulan)),

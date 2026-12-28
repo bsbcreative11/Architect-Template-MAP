@@ -43,7 +43,8 @@
     "Ukiran CNC",
     "Box truk",
     "Partisi"
-   ]
+   ],
+   "logo": "board"
   },
   {
    "id": "uv-board",
@@ -99,7 +100,8 @@
    ],
    "aplikasi": [
     "Dinding interior"
-   ]
+   ],
+   "logo": "board"
   },
   {
    "id": "wpb-40",
@@ -200,7 +202,8 @@
     }
    ],
    "keunggulan": [],
-   "aplikasi": []
+   "aplikasi": [],
+   "logo": ""
   },
   {
    "id": "wpb-60",
@@ -291,7 +294,8 @@
     }
    ],
    "keunggulan": [],
-   "aplikasi": []
+   "aplikasi": [],
+   "logo": ""
   },
   {
    "id": "wpc-wall-panel",
@@ -512,7 +516,8 @@
     }
    ],
    "keunggulan": [],
-   "aplikasi": []
+   "aplikasi": [],
+   "logo": "panel"
   },
   {
    "id": "pvc-wall-panel",
@@ -593,7 +598,8 @@
     }
    ],
    "keunggulan": [],
-   "aplikasi": []
+   "aplikasi": [],
+   "logo": "panel"
   },
   {
    "id": "list-wall-panel",
@@ -764,7 +770,8 @@
     }
    ],
    "keunggulan": [],
-   "aplikasi": []
+   "aplikasi": [],
+   "logo": "list"
   },
   {
    "id": "list-moulding",
@@ -840,7 +847,8 @@
    "aplikasi": [
     "Tepi ruangan",
     "Sudut ruangan"
-   ]
+   ],
+   "logo": "list"
   },
   {
    "id": "wpc-hollow",
@@ -933,7 +941,8 @@
    "keunggulan": [],
    "aplikasi": [
     "Partisi luar ruangan"
-   ]
+   ],
+   "logo": "hollow"
   },
   {
    "id": "wpc-decking",
@@ -1101,7 +1110,8 @@
     "Teras",
     "Balkon",
     "Area kolam"
-   ]
+   ],
+   "logo": "deck"
   },
   {
    "id": "wpc-cladding",
@@ -1162,7 +1172,8 @@
     }
    ],
    "keunggulan": [],
-   "aplikasi": []
+   "aplikasi": [],
+   "logo": ""
   },
   {
    "id": "spc-floor",
@@ -1349,7 +1360,8 @@
    ],
    "aplikasi": [
     "Lantai interior"
-   ]
+   ],
+   "logo": "floor"
   },
   {
    "id": "vinyl",
@@ -1500,7 +1512,8 @@
     }
    ],
    "keunggulan": [],
-   "aplikasi": []
+   "aplikasi": [],
+   "logo": "floor"
   },
   {
    "id": "plint-lantai",
@@ -1621,7 +1634,8 @@
     }
    ],
    "keunggulan": [],
-   "aplikasi": []
+   "aplikasi": [],
+   "logo": ""
   }
  ]
 }
