@@ -30,7 +30,7 @@ const kartuProduk = (k, p) => el("a", { class: "kartu", href: `#/produk/${k.id}/
 
 const kartuKategori = k => el("a", { class: "kartu", href: `#/kategori/${k.id}` },
   gambar([`assets/foto/${k.id}.jpg`, foto(k.produk[0].kode)], k.nama),
-  el("span", { class: "isi" }, merek(k), el("strong", {}, k.nama), el("small", {}, `${k.area} • ${k.produk.length} produk`)));
+  el("span", { class: "isi" }, el("strong", {}, k.nama), el("small", {}, `${k.area} • ${k.produk.length} produk`)));
 
 function beranda() {
   const total = data.kategori.reduce((n, k) => n + k.produk.length, 0);
