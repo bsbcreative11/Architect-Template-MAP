@@ -3,10 +3,12 @@
 Semua file satu produk ada di `assets/id-kategori/KODE-PRODUK/`
 (contoh `assets/wpc-wall-panel/MAP-WP-15-A/`):
 
-- `foto.jpg`, tambahan `foto-2.jpg` sampai `foto-4.jpg`
-- `tekstur.jpg` atau `tekstur.png`
-- `struktur.jpg` atau `struktur.png`
-- `model.glb` (tampil di web) dan `model.skp` (download)
+Nama file memakai kode produk (contoh `MAP-WP-15-A`):
+
+- `KODE.jpg`, tambahan `KODE-2.jpg` sampai `KODE-4.jpg`
+- `KODE-tekstur.jpg` atau `.png`
+- `KODE-struktur.jpg` atau `.png`
+- `KODE.glb` (tampil di web) dan `KODE.skp` (download)
 
 Untuk satu kategori (opsional): `assets/id-kategori/foto.jpg` dan `struktur.jpg`.
 Produk baru: tambahkan di `data/produk.json`, lalu buat foldernya.

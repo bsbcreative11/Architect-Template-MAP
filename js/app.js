@@ -21,6 +21,8 @@ function gambar(sumber, teks, tag = "span", attr = {}) {
 }
 // Semua file satu produk ada di assets/id-kategori/KODE/
 const folder = (k, p) => `assets/${k.id}/${slug(p.kode)}`;
+// Awalan nama file: assets/id-kategori/KODE/KODE
+const berkas = (k, p) => `${folder(k, p)}/${slug(p.kode)}`;
 const jpgPng = dasar => [dasar + ".jpg", dasar + ".png"];
 
 // Gambar yang bisa diperbesar saat diklik
@@ -32,11 +34,11 @@ function bisaZoom(sumber, teks, kelas) {
 }
 
 // Tombol download hanya muncul kalau file-nya ada
-function unduhan(dir, nama) {
+function unduhan(dasar, nama) {
   const wadah = el("div", { class: "unduh" });
-  [["Model 3D SketchUp (.skp)", [`${dir}/model.skp`], "skp"],
-   ["Model 3D (.glb)", [`${dir}/model.glb`], "glb"],
-   ["Tekstur", jpgPng(`${dir}/tekstur`), "tekstur"]].forEach(([label, daftar, jenis]) => {
+  [["Model 3D SketchUp (.skp)", [`${dasar}.skp`], "skp"],
+   ["Model 3D (.glb)", [`${dasar}.glb`], "glb"],
+   ["Tekstur", jpgPng(`${dasar}-tekstur`), "tekstur"]].forEach(([label, daftar, jenis]) => {
     const a = el("a", { class: "btn garis", hidden: "" }, "Download " + label);
     wadah.append(a);
     (async () => {
@@ -52,11 +54,11 @@ function unduhan(dir, nama) {
 const merek = k => k.logo && el("img", { class: "merek", src: `assets/logo/${k.logo}.png`, alt: "Logo " + k.nama });
 
 const kartuProduk = (k, p) => el("a", { class: "kartu", href: `#/produk/${k.id}/${slug(p.kode)}` },
-  gambar([`${folder(k, p)}/foto.jpg`, ...jpgPng(`${folder(k, p)}/tekstur`)], p.kode),
+  gambar([...jpgPng(berkas(k, p)), ...jpgPng(`${berkas(k, p)}-tekstur`)], p.kode),
   el("span", { class: "isi" }, el("strong", {}, p.kode), el("small", {}, p.nama)));
 
 const kartuKategori = k => el("a", { class: "kartu", href: `#/kategori/${k.id}` },
-  gambar([`assets/${k.id}/foto.jpg`, `${folder(k, k.produk[0])}/foto.jpg`], k.nama),
+  gambar([`assets/${k.id}/foto.jpg`, ...k.produk.slice(0, 3).map(p => `${berkas(k, p)}.jpg`)], k.nama),
   el("span", { class: "isi" }, el("strong", {}, k.nama), el("small", {}, `${k.area} • ${k.produk.length} produk`)));
 
 const grupKategori = () => [...new Set(data.kategori.map(k => k.grup))].map(g => [g, data.kategori.filter(k => k.grup === g)]);
@@ -94,9 +96,9 @@ function katalog(id) {
     k && el("p", { class: "redup" }, k.deskripsi), el("div", { class: "alat" }, input, pilih), grid)];
 }
 
-function galeri(dir) {
+function galeri(dasar) {
   const utama = el("div"), strip = el("div", { class: "thumb" });
-  const semua = [`${dir}/foto.jpg`, ...[2, 3, 4].map(n => `${dir}/foto-${n}.jpg`)];
+  const semua = [`${dasar}.jpg`, ...[2, 3, 4].map(n => `${dasar}-${n}.jpg`)];
   const pilih = (src, tombol) => { utama.replaceChildren(gambar([src], "Foto menyusul")); [...strip.children].forEach(b => b.classList.toggle("aktif", b === tombol)); };
   semua.forEach((src, i) => {
     // thumbnail hanya muncul kalau file fotonya ada
@@ -111,9 +113,9 @@ function galeri(dir) {
   return el("div", {}, utama, strip);
 }
 
-function model3d(p, dir) {
+function model3d(p, dasar) {
   const box = el("div");
-  const m = el("model-viewer", { src: `${dir}/model.glb`, alt: p.kode, "camera-controls": "", "auto-rotate": "", "shadow-intensity": "1" });
+  const m = el("model-viewer", { src: `${dasar}.glb`, alt: p.kode, "camera-controls": "", "auto-rotate": "", "shadow-intensity": "1" });
   m.addEventListener("error", () => box.replaceChildren(el("div", { class: "gambar" }, "Model 3D menyusul")));
   box.append(m);
   return box;
@@ -123,8 +125,8 @@ function produk(id, kode) {
   const k = data.kategori.find(x => x.id === id), p = k && k.produk.find(x => slug(x.kode) === kode);
   if (!p) return katalog();
   const panggung = el("div", { class: "panggung" }), tab = el("div", { class: "tab" });
-  const video = p.video || k.video, dir = folder(k, p);
-  [["Foto", () => galeri(dir)], ["Model 3D", () => model3d(p, dir)], video && ["Video", () => youtube(video)]].filter(Boolean)
+  const video = p.video || k.video, dasar = berkas(k, p);
+  [["Foto", () => galeri(dasar)], ["Model 3D", () => model3d(p, dasar)], video && ["Video", () => youtube(video)]].filter(Boolean)
     .forEach(([nama, buat]) => tab.append(el("button", { type: "button", onclick: e => {
       [...tab.children].forEach(b => b.classList.toggle("aktif", b === e.currentTarget));
       panggung.replaceChildren(buat());
@@ -134,15 +136,15 @@ function produk(id, kode) {
   const spek = { Kode: p.kode, Kategori: k.nama, Penggunaan: k.area, ...p.spesifikasi };
   const blok = (judul, isi) => el("div", { class: "blok" }, el("h3", {}, judul), isi);
   const daftar = arr => arr.length && el("div", { class: "tag" }, arr.map(t => el("span", {}, t)));
-  const contoh = bisaZoom(jpgPng(`${dir}/tekstur`), "Tekstur menyusul", "tekstur");
+  const contoh = bisaZoom(jpgPng(`${dasar}-tekstur`), "Tekstur menyusul", "tekstur");
   // gambar khusus per produk; kalau tidak ada, pakai gambar kategori
-  const struktur = bisaZoom([...jpgPng(`${dir}/struktur`), ...jpgPng(`assets/${k.id}/struktur`)], "Gambar struktur menyusul", "struktur");
+  const struktur = bisaZoom([...jpgPng(`${dasar}-struktur`), ...jpgPng(`assets/${k.id}/struktur`)], "Gambar struktur menyusul", "struktur");
   const lain = k.produk.filter(x => x !== p).slice(0, 4);
 
   return [el("section", { class: "wadah" },
     el("p", { class: "jejak" }, el("a", { href: "#/katalog" }, "Katalog"), " / ", el("a", { href: `#/kategori/${k.id}` }, k.nama), " / " + p.kode),
     el("div", { class: "detail" },
-      el("div", {}, panggung, tab, blok("Tekstur", contoh), blok("Download", unduhan(dir, slug(p.kode)))),
+      el("div", {}, panggung, tab, blok("Tekstur", contoh), blok("Download", unduhan(dasar, slug(p.kode)))),
       el("div", {}, merek(k), el("span", { class: "label" }, k.nama), el("h1", {}, p.nama), el("p", { class: "redup" }, p.kode),
         blok("Deskripsi", el("p", {}, p.deskripsi || k.deskripsi)),
         blok("Spesifikasi", el("table", {}, el("tbody", {}, Object.entries(spek).map(([a, b]) => el("tr", {}, el("td", {}, a), el("td", {}, b)))))),
