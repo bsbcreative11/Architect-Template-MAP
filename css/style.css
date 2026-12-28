@@ -66,6 +66,12 @@ td:last-child{font-weight:500}
 button.tekstur{width:180px;aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid var(--garis);cursor:zoom-in}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;background:var(--gelap);color:#fff;padding:40px max(20px,calc((100% - 1160px)/2)) 90px}
 #sosial{display:flex;gap:18px;align-items:center}
+button.struktur{width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--garis);cursor:zoom-in}
+button.struktur img{object-fit:contain;background:#fff}
+.unduh{display:flex;flex-wrap:wrap;gap:10px}
+.unduh .btn{color:var(--biru);font-size:.9rem;padding:9px 18px}
+.unduh .btn[hidden]{display:none}
+.unduh:not(:has(a:not([hidden])))::after{content:"File download menyusul";color:var(--redup);font-size:.9rem}
 #wa-melayang{position:fixed;right:18px;bottom:18px;z-index:6;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 #zoom{margin:auto;border:0;border-radius:14px;padding:12px;max-width:94vw}
 #zoom::backdrop{background:rgba(0,0,0,.75)}

@@ -21,6 +21,33 @@ function gambar(sumber, teks, tag = "span", attr = {}) {
 }
 const foto = kode => `assets/foto/${slug(kode)}.jpg`;
 const tekstur = kode => `assets/tekstur/${slug(kode)}.jpg`;
+const jpgPng = dasar => [dasar + ".jpg", dasar + ".png"];
+
+// Gambar yang bisa diperbesar saat diklik
+function bisaZoom(sumber, teks, kelas) {
+  const box = gambar(sumber, teks, "button", { type: "button", "aria-label": "Perbesar gambar" });
+  box.classList.add(kelas);
+  box.onclick = () => { const img = box.querySelector("img"); if (img) { $("#zoom img").src = img.src; $("#zoom").showModal(); } };
+  return box;
+}
+
+// Tombol download hanya muncul kalau file-nya ada
+function unduhan(kode) {
+  const nama = slug(kode), wadah = el("div", { class: "unduh" });
+  [["Model 3D SketchUp (.skp)", [`assets/skp/${nama}.skp`]],
+   ["Model 3D (.glb)", [`assets/model/${nama}.glb`]],
+   ["Tekstur", jpgPng(`assets/tekstur/${nama}`)]].forEach(([label, daftar]) => {
+    const a = el("a", { class: "btn garis", hidden: "" }, "Download " + label);
+    wadah.append(a);
+    (async () => {
+      for (const url of daftar) {
+        const r = await fetch(url, { method: "HEAD", cache: "no-cache" }).catch(() => null);
+        if (r && r.ok) { a.href = url; a.download = url.split("/").pop(); a.removeAttribute("hidden"); return; }
+      }
+    })();
+  });
+  return wadah;
+}
 
 const merek = k => k.logo && el("img", { class: "merek", src: `assets/logo/${k.logo}.png`, alt: "Logo " + k.nama });
 
@@ -107,18 +134,19 @@ function produk(id, kode) {
   const spek = { Kode: p.kode, Kategori: k.nama, Penggunaan: k.area, ...p.spesifikasi };
   const blok = (judul, isi) => el("div", { class: "blok" }, el("h3", {}, judul), isi);
   const daftar = arr => arr.length && el("div", { class: "tag" }, arr.map(t => el("span", {}, t)));
-  const contoh = gambar([tekstur(p.kode)], "Tekstur menyusul", "button", { type: "button", "aria-label": "Perbesar tekstur" });
-  contoh.classList.add("tekstur");
-  contoh.onclick = () => { const img = contoh.querySelector("img"); if (img) { $("#zoom img").src = img.src; $("#zoom").showModal(); } };
+  const contoh = bisaZoom(jpgPng(`assets/tekstur/${slug(p.kode)}`), "Tekstur menyusul", "tekstur");
+  // gambar khusus per produk; kalau tidak ada, pakai gambar kategori
+  const struktur = bisaZoom([...jpgPng(`assets/struktur/${slug(p.kode)}`), ...jpgPng(`assets/struktur/${k.id}`)], "Gambar struktur menyusul", "struktur");
   const lain = k.produk.filter(x => x !== p).slice(0, 4);
 
   return [el("section", { class: "wadah" },
     el("p", { class: "jejak" }, el("a", { href: "#/katalog" }, "Katalog"), " / ", el("a", { href: `#/kategori/${k.id}` }, k.nama), " / " + p.kode),
     el("div", { class: "detail" },
-      el("div", {}, panggung, tab, blok("Tekstur", contoh)),
+      el("div", {}, panggung, tab, blok("Tekstur", contoh), blok("Download", unduhan(p.kode))),
       el("div", {}, merek(k), el("span", { class: "label" }, k.nama), el("h1", {}, p.nama), el("p", { class: "redup" }, p.kode),
         blok("Deskripsi", el("p", {}, p.deskripsi || k.deskripsi)),
         blok("Spesifikasi", el("table", {}, el("tbody", {}, Object.entries(spek).map(([a, b]) => el("tr", {}, el("td", {}, a), el("td", {}, b)))))),
+        blok("Gambar Struktur", struktur),
         k.keunggulan.length > 0 && blok("Keunggulan", daftar(k.keunggulan)),
         k.aplikasi.length > 0 && blok("Aplikasi", daftar(k.aplikasi)),
         el("div", { class: "blok" }, el("a", { class: "btn", target: "_blank", rel: "noopener", href: wa(info.cabang[0].wa, `Halo, saya ingin tanya produk ${p.kode} (${k.nama}).`) }, "Tanya via WhatsApp")))),
