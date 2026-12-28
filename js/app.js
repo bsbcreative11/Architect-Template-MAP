@@ -19,8 +19,8 @@ function gambar(sumber, teks, tag = "span", attr = {}) {
   box.append(img);
   return box;
 }
-const foto = kode => `assets/foto/${slug(kode)}.jpg`;
-const tekstur = kode => `assets/tekstur/${slug(kode)}.jpg`;
+// Semua file satu produk ada di assets/id-kategori/KODE/
+const folder = (k, p) => `assets/${k.id}/${slug(p.kode)}`;
 const jpgPng = dasar => [dasar + ".jpg", dasar + ".png"];
 
 // Gambar yang bisa diperbesar saat diklik
@@ -32,17 +32,17 @@ function bisaZoom(sumber, teks, kelas) {
 }
 
 // Tombol download hanya muncul kalau file-nya ada
-function unduhan(kode) {
-  const nama = slug(kode), wadah = el("div", { class: "unduh" });
-  [["Model 3D SketchUp (.skp)", [`assets/skp/${nama}.skp`]],
-   ["Model 3D (.glb)", [`assets/model/${nama}.glb`]],
-   ["Tekstur", jpgPng(`assets/tekstur/${nama}`)]].forEach(([label, daftar]) => {
+function unduhan(dir, nama) {
+  const wadah = el("div", { class: "unduh" });
+  [["Model 3D SketchUp (.skp)", [`${dir}/model.skp`], "skp"],
+   ["Model 3D (.glb)", [`${dir}/model.glb`], "glb"],
+   ["Tekstur", jpgPng(`${dir}/tekstur`), "tekstur"]].forEach(([label, daftar, jenis]) => {
     const a = el("a", { class: "btn garis", hidden: "" }, "Download " + label);
     wadah.append(a);
     (async () => {
       for (const url of daftar) {
         const r = await fetch(url, { method: "HEAD", cache: "no-cache" }).catch(() => null);
-        if (r && r.ok) { a.href = url; a.download = url.split("/").pop(); a.removeAttribute("hidden"); return; }
+        if (r && r.ok) { a.href = url; a.download = `${nama}${jenis === "tekstur" ? "-tekstur" : ""}.${url.split(".").pop()}`; a.removeAttribute("hidden"); return; }
       }
     })();
   });
@@ -52,11 +52,11 @@ function unduhan(kode) {
 const merek = k => k.logo && el("img", { class: "merek", src: `assets/logo/${k.logo}.png`, alt: "Logo " + k.nama });
 
 const kartuProduk = (k, p) => el("a", { class: "kartu", href: `#/produk/${k.id}/${slug(p.kode)}` },
-  gambar([foto(p.kode), tekstur(p.kode)], p.kode),
+  gambar([`${folder(k, p)}/foto.jpg`, ...jpgPng(`${folder(k, p)}/tekstur`)], p.kode),
   el("span", { class: "isi" }, el("strong", {}, p.kode), el("small", {}, p.nama)));
 
 const kartuKategori = k => el("a", { class: "kartu", href: `#/kategori/${k.id}` },
-  gambar([`assets/foto/${k.id}.jpg`, foto(k.produk[0].kode)], k.nama),
+  gambar([`assets/${k.id}/foto.jpg`, `${folder(k, k.produk[0])}/foto.jpg`], k.nama),
   el("span", { class: "isi" }, el("strong", {}, k.nama), el("small", {}, `${k.area} • ${k.produk.length} produk`)));
 
 const grupKategori = () => [...new Set(data.kategori.map(k => k.grup))].map(g => [g, data.kategori.filter(k => k.grup === g)]);
@@ -94,9 +94,9 @@ function katalog(id) {
     k && el("p", { class: "redup" }, k.deskripsi), el("div", { class: "alat" }, input, pilih), grid)];
 }
 
-function galeri(p) {
+function galeri(dir) {
   const utama = el("div"), strip = el("div", { class: "thumb" });
-  const semua = [foto(p.kode), ...[2, 3, 4].map(n => `assets/foto/${slug(p.kode)}-${n}.jpg`)];
+  const semua = [`${dir}/foto.jpg`, ...[2, 3, 4].map(n => `${dir}/foto-${n}.jpg`)];
   const pilih = (src, tombol) => { utama.replaceChildren(gambar([src], "Foto menyusul")); [...strip.children].forEach(b => b.classList.toggle("aktif", b === tombol)); };
   semua.forEach((src, i) => {
     // thumbnail hanya muncul kalau file fotonya ada
@@ -111,9 +111,9 @@ function galeri(p) {
   return el("div", {}, utama, strip);
 }
 
-function model3d(p) {
+function model3d(p, dir) {
   const box = el("div");
-  const m = el("model-viewer", { src: `assets/model/${slug(p.kode)}.glb`, alt: p.kode, "camera-controls": "", "auto-rotate": "", "shadow-intensity": "1" });
+  const m = el("model-viewer", { src: `${dir}/model.glb`, alt: p.kode, "camera-controls": "", "auto-rotate": "", "shadow-intensity": "1" });
   m.addEventListener("error", () => box.replaceChildren(el("div", { class: "gambar" }, "Model 3D menyusul")));
   box.append(m);
   return box;
@@ -123,8 +123,8 @@ function produk(id, kode) {
   const k = data.kategori.find(x => x.id === id), p = k && k.produk.find(x => slug(x.kode) === kode);
   if (!p) return katalog();
   const panggung = el("div", { class: "panggung" }), tab = el("div", { class: "tab" });
-  const video = p.video || k.video;
-  [["Foto", () => galeri(p)], ["Model 3D", () => model3d(p)], video && ["Video", () => youtube(video)]].filter(Boolean)
+  const video = p.video || k.video, dir = folder(k, p);
+  [["Foto", () => galeri(dir)], ["Model 3D", () => model3d(p, dir)], video && ["Video", () => youtube(video)]].filter(Boolean)
     .forEach(([nama, buat]) => tab.append(el("button", { type: "button", onclick: e => {
       [...tab.children].forEach(b => b.classList.toggle("aktif", b === e.currentTarget));
       panggung.replaceChildren(buat());
@@ -134,15 +134,15 @@ function produk(id, kode) {
   const spek = { Kode: p.kode, Kategori: k.nama, Penggunaan: k.area, ...p.spesifikasi };
   const blok = (judul, isi) => el("div", { class: "blok" }, el("h3", {}, judul), isi);
   const daftar = arr => arr.length && el("div", { class: "tag" }, arr.map(t => el("span", {}, t)));
-  const contoh = bisaZoom(jpgPng(`assets/tekstur/${slug(p.kode)}`), "Tekstur menyusul", "tekstur");
+  const contoh = bisaZoom(jpgPng(`${dir}/tekstur`), "Tekstur menyusul", "tekstur");
   // gambar khusus per produk; kalau tidak ada, pakai gambar kategori
-  const struktur = bisaZoom([...jpgPng(`assets/struktur/${slug(p.kode)}`), ...jpgPng(`assets/struktur/${k.id}`)], "Gambar struktur menyusul", "struktur");
+  const struktur = bisaZoom([...jpgPng(`${dir}/struktur`), ...jpgPng(`assets/${k.id}/struktur`)], "Gambar struktur menyusul", "struktur");
   const lain = k.produk.filter(x => x !== p).slice(0, 4);
 
   return [el("section", { class: "wadah" },
     el("p", { class: "jejak" }, el("a", { href: "#/katalog" }, "Katalog"), " / ", el("a", { href: `#/kategori/${k.id}` }, k.nama), " / " + p.kode),
     el("div", { class: "detail" },
-      el("div", {}, panggung, tab, blok("Tekstur", contoh), blok("Download", unduhan(p.kode))),
+      el("div", {}, panggung, tab, blok("Tekstur", contoh), blok("Download", unduhan(dir, slug(p.kode)))),
       el("div", {}, merek(k), el("span", { class: "label" }, k.nama), el("h1", {}, p.nama), el("p", { class: "redup" }, p.kode),
         blok("Deskripsi", el("p", {}, p.deskripsi || k.deskripsi)),
         blok("Spesifikasi", el("table", {}, el("tbody", {}, Object.entries(spek).map(([a, b]) => el("tr", {}, el("td", {}, a), el("td", {}, b)))))),
