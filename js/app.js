@@ -1,83 +1,146 @@
 const $ = s => document.querySelector(s);
-const el = (tag, cls, teks) => { const e = document.createElement(tag); if (cls) e.className = cls; if (teks) e.textContent = teks; return e; };
+const el = (tag, attr = {}, ...anak) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attr)) k.startsWith("on") ? (e[k] = v) : e.setAttribute(k, v);
+  e.append(...anak.flat().filter(Boolean));
+  return e;
+};
 // Nama file: "MAP WP 15 A" -> MAP-WP-15-A
 const slug = kode => kode.trim().replace(/\s+/g, "-");
-const wa = no => "https://wa.me/62" + no.replace(/^0/, "");
-const youtube = id => { const f = el("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + id; f.allowFullscreen = true; f.title = "Video"; return f; };
+const wa = (no, pesan) => "https://wa.me/62" + no.replace(/^0/, "") + (pesan ? "?text=" + encodeURIComponent(pesan) : "");
+const youtube = id => el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + id, title: "Video", allowfullscreen: "" });
+let data, info, cari = "";
 
-let data, info, aktif = "semua";
-
-function foto(kode) {
-  const box = el("span", "gambar"), img = el("img");
-  img.loading = "lazy"; img.alt = kode;
-  img.onerror = () => box.replaceChildren("Foto menyusul");
-  img.src = `assets/foto/${slug(kode)}.jpg`;
+function gambar(sumber, teks, tag = "span", attr = {}) {
+  const box = el(tag, { class: "gambar", ...attr }), img = el("img", { alt: teks, loading: "lazy" });
+  const daftar = [...sumber];
+  img.onerror = () => daftar.length ? (img.src = daftar.shift()) : box.replaceChildren(teks);
+  img.src = daftar.shift();
   box.append(img);
   return box;
 }
+const foto = kode => `assets/foto/${slug(kode)}.jpg`;
+const tekstur = kode => `assets/tekstur/${slug(kode)}.jpg`;
 
-function render() {
-  const q = $("#cari").value.toLowerCase();
-  const daftar = $("#daftar"); daftar.replaceChildren();
-  data.kategori.filter(k => aktif === "semua" || k.id === aktif).forEach(k => {
-    const item = k.produk.filter(p => `${p.kode} ${p.nama} ${k.nama}`.toLowerCase().includes(q));
-    if (!item.length) return;
-    const grid = el("div", "grid");
-    item.forEach(p => {
-      const kartu = el("button", "kartu"), isi = el("span", "isi");
-      isi.append(el("strong", "", p.kode), el("small", "", p.nama));
-      kartu.append(foto(p.kode), isi);
-      kartu.onclick = () => buka(k, p);
-      grid.append(kartu);
-    });
-    daftar.append(el("h2", "", k.nama), el("p", "", `${k.deskripsi} (${k.area})`), grid);
-  });
-  if (!daftar.children.length) daftar.append(el("p", "", "Produk tidak ditemukan."));
-}
+const kartuProduk = (k, p) => el("a", { class: "kartu", href: `#/produk/${k.id}/${slug(p.kode)}` },
+  gambar([foto(p.kode), tekstur(p.kode)], p.kode),
+  el("span", { class: "isi" }, el("strong", {}, p.kode), el("small", {}, p.nama)));
 
-function buka(k, p) {
-  $("#d-judul").textContent = `${p.kode} – ${p.nama}`;
-  $("#d-info").textContent = `${k.nama} • ${p.ukuran}`;
-  const media = $("#d-media"), tab = $("#d-tab");
-  const tampil = (tombol, isi) => { [...tab.children].forEach(b => b.classList.toggle("aktif", b === tombol)); media.replaceChildren(isi); };
-  const pilihan = [
-    ["Foto", () => foto(p.kode)],
-    ["3D", () => {
-      const box = el("div", "gambar"), m = el("model-viewer");
-      m.setAttribute("camera-controls", ""); m.setAttribute("auto-rotate", ""); m.alt = p.kode;
-      m.addEventListener("error", () => box.replaceChildren("Model 3D menyusul"));
-      m.src = `assets/model/${slug(p.kode)}.glb`;
-      box.append(m); return box;
-    }],
+const kartuKategori = k => el("a", { class: "kartu", href: `#/kategori/${k.id}` },
+  gambar([`assets/foto/${k.id}.jpg`, foto(k.produk[0].kode)], k.nama),
+  el("span", { class: "isi" }, el("strong", {}, k.nama), el("small", {}, `${k.area} • ${k.produk.length} produk`)));
+
+function beranda() {
+  const total = data.kategori.reduce((n, k) => n + k.produk.length, 0);
+  const angka = [[total, "Varian produk"], [data.kategori.length, "Kategori"], [info.cabang.length, "Cabang"]];
+  const h1 = el("h1", {}, "Material ", el("em", {}, "interior & eksterior"), " untuk ruang yang lebih baik");
+  return [
+    el("section", { class: "hero" }, el("div", { class: "wadah" }, h1,
+      el("p", {}, info.slogan),
+      el("div", { class: "aksi" }, el("a", { class: "btn", href: "#/katalog" }, "Lihat Katalog"), el("a", { class: "btn garis", href: "#/cabang" }, "Hubungi Cabang")),
+      el("div", { class: "angka" }, angka.map(([n, t]) => el("div", {}, el("b", {}, String(n)), el("span", {}, t)))))),
+    el("section", { class: "wadah" }, el("h2", {}, "Kategori Produk"), el("div", { class: "grid" }, data.kategori.map(kartuKategori))),
+    info.video_profil && el("section", { class: "wadah" }, youtube(info.video_profil)),
   ];
-  const video = p.video || k.video;
-  if (video) pilihan.push(["Video", () => youtube(video)]);
-  tab.replaceChildren(...pilihan.map(([nama, buat]) => { const b = el("button", "", nama); b.onclick = () => tampil(b, buat()); return b; }));
-  tab.firstChild.click();
-  $("#d-wa").href = wa(info.cabang[0].wa) + "?text=" + encodeURIComponent(`Halo, saya ingin tanya produk ${p.kode} (${k.nama}).`);
-  $("#detail").showModal();
 }
 
-Promise.all(["data/produk.json", "data/info.json"].map(u => fetch(u).then(r => r.json()))).then(([d, i]) => {
+function katalog(id) {
+  const k = data.kategori.find(x => x.id === id);
+  const grid = el("div", { class: "grid" });
+  const isi = () => {
+    const q = cari.toLowerCase();
+    const hasil = (k ? [k] : data.kategori).flatMap(c => c.produk
+      .filter(p => `${p.kode} ${p.nama} ${c.nama}`.toLowerCase().includes(q)).map(p => kartuProduk(c, p)));
+    grid.replaceChildren(...(hasil.length ? hasil : [el("p", {}, "Produk tidak ditemukan.")]));
+  };
+  const input = el("input", { type: "search", placeholder: "Cari kode atau warna…", "aria-label": "Cari produk", value: cari, oninput: e => { cari = e.target.value; isi(); } });
+  const pilih = el("select", { "aria-label": "Kategori", onchange: e => location.hash = e.target.value ? `#/kategori/${e.target.value}` : "#/katalog" },
+    el("option", { value: "" }, "Semua kategori"), data.kategori.map(c => el("option", { value: c.id }, c.nama)));
+  pilih.value = k ? k.id : "";
+  isi();
+  return [el("section", { class: "wadah" }, el("h2", {}, k ? k.nama : "Katalog Produk"),
+    k && el("p", { class: "redup" }, k.deskripsi), el("div", { class: "alat" }, input, pilih), grid)];
+}
+
+function galeri(p) {
+  const utama = el("div"), strip = el("div", { class: "thumb" });
+  const semua = [foto(p.kode), ...[2, 3, 4].map(n => `assets/foto/${slug(p.kode)}-${n}.jpg`)];
+  const pilih = (src, tombol) => { utama.replaceChildren(gambar([src], "Foto menyusul")); [...strip.children].forEach(b => b.classList.toggle("aktif", b === tombol)); };
+  semua.forEach((src, i) => {
+    // thumbnail hanya muncul kalau file fotonya ada
+    const img = el("img", { alt: `Foto ${i + 1}` });
+    const b = el("button", { type: "button", hidden: "" }, el("span", { class: "gambar" }, img));
+    b.onclick = () => pilih(src, b);
+    img.onload = () => b.removeAttribute("hidden");
+    img.src = src;
+    strip.append(b);
+  });
+  pilih(semua[0], strip.firstChild);
+  return el("div", {}, utama, strip);
+}
+
+function model3d(p) {
+  const box = el("div");
+  const m = el("model-viewer", { src: `assets/model/${slug(p.kode)}.glb`, alt: p.kode, "camera-controls": "", "auto-rotate": "", "shadow-intensity": "1" });
+  m.addEventListener("error", () => box.replaceChildren(el("div", { class: "gambar" }, "Model 3D menyusul")));
+  box.append(m);
+  return box;
+}
+
+function produk(id, kode) {
+  const k = data.kategori.find(x => x.id === id), p = k && k.produk.find(x => slug(x.kode) === kode);
+  if (!p) return katalog();
+  const panggung = el("div", { class: "panggung" }), tab = el("div", { class: "tab" });
+  const video = p.video || k.video;
+  [["Foto", () => galeri(p)], ["Model 3D", () => model3d(p)], video && ["Video", () => youtube(video)]].filter(Boolean)
+    .forEach(([nama, buat]) => tab.append(el("button", { type: "button", onclick: e => {
+      [...tab.children].forEach(b => b.classList.toggle("aktif", b === e.currentTarget));
+      panggung.replaceChildren(buat());
+    } }, nama)));
+  tab.firstChild.click();
+
+  const spek = { Kode: p.kode, Kategori: k.nama, Penggunaan: k.area, ...p.spesifikasi };
+  const blok = (judul, isi) => el("div", { class: "blok" }, el("h3", {}, judul), isi);
+  const daftar = arr => arr.length && el("div", { class: "tag" }, arr.map(t => el("span", {}, t)));
+  const contoh = gambar([tekstur(p.kode)], "Tekstur menyusul", "button", { type: "button", "aria-label": "Perbesar tekstur" });
+  contoh.classList.add("tekstur");
+  contoh.onclick = () => { const img = contoh.querySelector("img"); if (img) { $("#zoom img").src = img.src; $("#zoom").showModal(); } };
+  const lain = k.produk.filter(x => x !== p).slice(0, 4);
+
+  return [el("section", { class: "wadah" },
+    el("p", { class: "jejak" }, el("a", { href: "#/katalog" }, "Katalog"), " / ", el("a", { href: `#/kategori/${k.id}` }, k.nama), " / " + p.kode),
+    el("div", { class: "detail" },
+      el("div", {}, panggung, tab, blok("Tekstur", contoh)),
+      el("div", {}, el("span", { class: "label" }, k.nama), el("h1", {}, p.nama), el("p", { class: "redup" }, p.kode),
+        blok("Deskripsi", el("p", {}, p.deskripsi || k.deskripsi)),
+        blok("Spesifikasi", el("table", {}, el("tbody", {}, Object.entries(spek).map(([a, b]) => el("tr", {}, el("td", {}, a), el("td", {}, b)))))),
+        k.keunggulan.length > 0 && blok("Keunggulan", daftar(k.keunggulan)),
+        k.aplikasi.length > 0 && blok("Aplikasi", daftar(k.aplikasi)),
+        el("div", { class: "blok" }, el("a", { class: "btn", target: "_blank", rel: "noopener", href: wa(info.cabang[0].wa, `Halo, saya ingin tanya produk ${p.kode} (${k.nama}).`) }, "Tanya via WhatsApp")))),
+    lain.length > 0 && el("div", { class: "blok" }, el("h2", {}, "Produk Lainnya"), el("div", { class: "grid" }, lain.map(x => kartuProduk(k, x)))))];
+}
+
+function cabang() {
+  return [el("section", { class: "wadah" }, el("h2", {}, "Cabang Kami"), el("div", { class: "grid" }, info.cabang.map(c =>
+    el("div", { class: "kartu" }, el("span", { class: "isi" }, el("strong", {}, c.nama),
+      el("p", { class: "redup" }, c.wa),
+      el("div", { class: "tab" }, el("a", { class: "btn", href: wa(c.wa), target: "_blank" }, "WhatsApp"), el("a", { href: c.peta, target: "_blank" }, "Google Maps")))))))];
+}
+
+function rute() {
+  const [hal = "", a, b] = location.hash.replace(/^#\//, "").split("/");
+  const isi = hal === "katalog" ? katalog() : hal === "kategori" ? katalog(a) : hal === "produk" ? produk(a, b) : hal === "cabang" ? cabang() : beranda();
+  $("#app").replaceChildren(...isi.filter(Boolean));
+  document.querySelectorAll("nav a").forEach(n => n.classList.toggle("aktif", n.hash === (["kategori", "produk"].includes(hal) ? "#/katalog" : "#/" + hal)));
+  scrollTo(0, 0);
+}
+
+Promise.all(["data/produk.json", "data/info.json"].map(u => fetch(u, { cache: "no-cache" }).then(r => r.json()))).then(([d, i]) => {
   data = d; info = i;
-  $("#nama").textContent = i.nama; $("#slogan").textContent = i.slogan;
-  if (i.video_profil) $("#video-profil").append(youtube(i.video_profil));
-  const chips = [{ id: "semua", nama: "Semua" }, ...d.kategori].map(k => {
-    const b = el("button", k.id === aktif ? "aktif" : "", k.nama);
-    b.onclick = () => { aktif = k.id; chips.forEach(c => c.classList.toggle("aktif", c === b)); render(); };
-    return b;
-  });
-  $("#filter").append(...chips);
-  i.cabang.forEach(c => {
-    const box = el("div", "cabang");
-    const a = el("a", "", "WhatsApp " + c.wa); a.href = wa(c.wa); a.target = "_blank";
-    const m = el("a", "", "Google Maps"); m.href = c.peta; m.target = "_blank";
-    box.append(el("strong", "", c.nama), a, m);
-    $("#list-cabang").append(box);
-  });
-  Object.entries(i.sosial).forEach(([n, u]) => { const a = el("a", "", n); a.href = u; a.target = "_blank"; $("#sosial").append(a); });
-  $("#cari").oninput = render;
-  $("#detail .tutup").onclick = () => $("#detail").close();
-  $("#detail").onclose = () => $("#d-media").replaceChildren();
-  render();
+  $("#slogan").textContent = i.slogan;
+  Object.entries(i.sosial).forEach(([n, u]) => $("#sosial").append(el("a", { href: u, target: "_blank" }, n)));
+  $("#wa-melayang").href = wa(i.cabang[0].wa);
+  $("#zoom button").onclick = () => $("#zoom").close();
+  addEventListener("hashchange", rute);
+  rute();
 });

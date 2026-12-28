@@ -4,31 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maju Abadi Perkasa | Katalog Produk Interior &amp; Eksterior</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js"></script>
 </head>
 <body>
-<header><a class="logo" href="#">MAP</a><nav><a href="#katalog">Katalog</a><a href="#cabang">Cabang</a></nav></header>
-<section class="hero">
-  <h1 id="nama">Maju Abadi Perkasa</h1>
-  <p id="slogan"></p>
-  <a class="btn" href="#katalog">Lihat Produk</a>
-  <div id="video-profil"></div>
-</section>
-<main id="katalog">
-  <input id="cari" type="search" placeholder="Cari kode atau warna…" aria-label="Cari produk">
-  <div id="filter" class="chips"></div>
-  <div id="daftar"></div>
-</main>
-<section id="cabang"><h2>Cabang Kami</h2><div id="list-cabang" class="grid"></div></section>
-<footer id="sosial"></footer>
-<dialog id="detail">
-  <button class="tutup" aria-label="Tutup">×</button>
-  <h3 id="d-judul"></h3><p id="d-info"></p>
-  <div class="chips" id="d-tab"></div>
-  <div id="d-media"></div>
-  <a id="d-wa" class="btn" target="_blank" rel="noopener">Tanya via WhatsApp</a>
-</dialog>
+<header>
+  <a class="logo" href="#/"><b>MAP</b><span>Maju Abadi Perkasa</span></a>
+  <nav><a href="#/">Beranda</a><a href="#/katalog">Katalog</a><a href="#/cabang">Cabang</a></nav>
+</header>
+<main id="app"></main>
+<footer><div><b>Maju Abadi Perkasa</b><p id="slogan"></p></div><div id="sosial"></div></footer>
+<a id="wa-melayang" class="btn" target="_blank" rel="noopener">WhatsApp</a>
+<dialog id="zoom" aria-label="Perbesar gambar"><button aria-label="Tutup">×</button><img alt=""></dialog>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,7 +1,12 @@
 # MAP Showcase
 
-- Foto produk: `assets/foto/KODE.jpg` (contoh `MAP-WP-15-A.jpg`)
-- Model 3D: `assets/model/KODE.glb` (contoh `MAP-WP-15-A.glb`)
-- Video: isi ID YouTube pada `"video"` di `data/produk.json`
-- Data produk: `data/produk.json`
+Nama file memakai kode produk, spasi diganti "-" (contoh `MAP-WP-15-A`).
+
+- Foto: `assets/foto/KODE.jpg`, tambahan `KODE-2.jpg` sampai `KODE-4.jpg`
+- Tekstur: `assets/tekstur/KODE.jpg`
+- Model 3D: `assets/model/KODE.glb`
+- Foto kategori (opsional): `assets/foto/id-kategori.jpg`
+- Deskripsi, spesifikasi, keunggulan, aplikasi: `data/produk.json`
+  (`deskripsi` produk yang kosong memakai deskripsi kategori)
+- Video: isi ID YouTube pada `"video"`
 - Kontak dan cabang: `data/info.json`
