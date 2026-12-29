@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://architect-template-map.bsb-creative11.workers.dev/sitemap.xml
