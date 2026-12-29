@@ -5,31 +5,43 @@
  "cabang": [
   {
    "nama": "Bekasi",
+   "lat": -6.24,
+   "lon": 106.99,
    "wa": "081295197808",
    "peta": "https://maps.app.goo.gl/j4ACUsiN5kGf131Z8"
   },
   {
    "nama": "Bandung",
+   "lat": -6.91,
+   "lon": 107.61,
    "wa": "085282228080",
    "peta": "https://maps.app.goo.gl/mHufyfLJyk8qgfT46"
   },
   {
    "nama": "Cirebon",
+   "lat": -6.73,
+   "lon": 108.55,
    "wa": "08131743460",
    "peta": "https://maps.app.goo.gl/QKTXPB7vVEgKnUB4A"
   },
   {
    "nama": "Jonggol",
+   "lat": -6.47,
+   "lon": 107.06,
    "wa": "085286706630",
    "peta": "https://maps.app.goo.gl/m6zpbqPDHdXdDDHu7"
   },
   {
    "nama": "Tarakan",
+   "lat": 3.31,
+   "lon": 117.59,
    "wa": "082277775158",
    "peta": "https://maps.app.goo.gl/EYY8Bm5sHFw1srBy8"
   },
   {
    "nama": "Jambi",
+   "lat": -1.61,
+   "lon": 103.61,
    "wa": "08117429899",
    "peta": "https://maps.app.goo.gl/f9118nbBkR5VQQjv8"
   }

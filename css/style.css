@@ -109,3 +109,21 @@ button.struktur img{object-fit:contain;background:#fff}
   button.tekstur{width:100%}
   #wa-melayang{right:12px;bottom:12px;padding:10px 18px;font-size:.9rem}
 }
+
+.peta{background:var(--gelap);border-radius:18px;padding:14px;margin-bottom:18px}
+.peta svg{display:block;width:100%;height:auto;aspect-ratio:950/440;min-height:240px}
+.peta .darat{fill:#1d4278;stroke:var(--muda);stroke-width:.6;vector-effect:non-scaling-stroke}
+.peta .pin{cursor:pointer;fill:var(--oranye);outline:none}
+.peta .pin .sentuh{fill:transparent}
+.peta .pin .lubang{fill:#fff}
+.peta .pin text{fill:#fff;font-size:13px;font-weight:700;paint-order:stroke;stroke:var(--gelap);stroke-width:4px;stroke-linejoin:round}
+.peta .pin.dipilih,.peta .pin:hover,.peta .pin:focus-visible{fill:#fff}
+.peta .pin.dipilih .lubang,.peta .pin:hover .lubang,.peta .pin:focus-visible .lubang{fill:var(--oranye)}
+.sudut-peta{display:flex;gap:8px;justify-content:flex-end}
+.sudut-peta button{font:inherit;font-size:.85rem;padding:6px 16px;border-radius:99px;border:1px solid #ffffff55;background:none;color:#fff;cursor:pointer}
+.sudut-peta button.aktif{background:#fff;color:var(--biru);border-color:#fff}
+.peta-info{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#fff;border-radius:12px;padding:14px 16px}
+.peta-info .aksi{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.cabang-daftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cabang-item{font:inherit;text-align:left;display:flex;flex-direction:column;padding:14px 16px;border:1px solid var(--garis);border-radius:14px;background:#fff;cursor:pointer}
+.cabang-item.dipilih{border-color:var(--oranye);box-shadow:0 0 0 1px var(--oranye)}

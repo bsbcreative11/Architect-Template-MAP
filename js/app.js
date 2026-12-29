@@ -176,11 +176,96 @@ function produk(id, kode) {
     lain.length > 0 && el("div", { class: "blok" }, el("h2", {}, "Produk Lainnya"), el("div", { class: "grid" }, lain.map(x => kartuProduk(k, x)))))];
 }
 
+// Peta Indonesia: titik = (lon-94)*20, (7-lat)*20 (sama dengan data/peta.json)
+let peta;
+const NS = "http://www.w3.org/2000/svg";
+const svg = (tag, attr = {}, ...anak) => {
+  const n = document.createElementNS(NS, tag);
+  Object.entries(attr).forEach(([a, b]) => n.setAttribute(a, b));
+  n.append(...anak);
+  return n;
+};
+const titik = c => [(c.lon - 94) * 20, (7 - c.lat) * 20];
+const SEMUA = [0, 0, 950, 370], JABAR = [228, 249, 76, 36];
+// posisi tulisan nama agar tidak saling menimpa: [x, y, rata]
+const LABEL = { Bekasi: [-13, -18, "end"], Jonggol: [13, -8, "start"], Bandung: [0, 18, "middle"], Cirebon: [0, -38, "middle"] };
+
 function cabang() {
-  return [el("section", { class: "wadah" }, el("h2", {}, "Cabang Kami"), el("div", { class: "grid" }, info.cabang.map(c =>
-    el("div", { class: "kartu" }, el("span", { class: "isi" }, el("strong", {}, c.nama),
-      el("p", { class: "redup" }, c.wa),
-      el("div", { class: "tab" }, el("a", { class: "btn", href: wa(c.wa), target: "_blank" }, "WhatsApp"), el("a", { href: c.peta, target: "_blank" }, "Google Maps")))))))];
+  const diJabar = c => c.lon > 106 && c.lon < 109 && c.lat < -5.8;
+  const peTa = svg("svg", { viewBox: SEMUA.join(" "), role: "img", "aria-label": "Peta lokasi cabang di Indonesia" });
+  const darat = svg("path", { class: "darat" });
+  (peta ||= fetch("data/peta.json").then(r => r.json())).then(p => darat.setAttribute("d", p.d));
+  peTa.append(darat);
+  const info_ = el("div", { class: "peta-info", "aria-live": "polite" });
+  let vb = SEMUA, aktif, anim;
+
+  const pin = (nama, [x, y], [lx, ly, rata], klik) => {
+    const g = svg("g", { class: "pin", tabindex: 0, role: "button", "aria-label": nama },
+      svg("circle", { class: "sentuh", cy: -12, r: 14 }),
+      svg("path", { d: "M0 0C-3-7-10-11-10-18a10 10 0 1 1 20 0C10-11 3-7 0 0Z" }),
+      svg("circle", { class: "lubang", cy: -18, r: 3.5 }),
+      svg("text", { x: lx, y: ly, "text-anchor": rata }, nama));
+    g.addEventListener("click", klik);
+    g.addEventListener("keydown", e => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), klik()));
+    peTa.append(g);
+    return { g, x, y };
+  };
+
+  const pins = info.cabang.map(c => ({ c, ...pin(c.nama, titik(c), LABEL[c.nama] || [13, -14, "start"], () => pilih(c)) }));
+  const jabar = info.cabang.filter(diJabar);
+  const grup = pin(`Jawa Barat (${jabar.length})`, [261, 271], [0, 18, "middle"], () => lihat(JABAR));
+
+  // pin & tulisan tetap seukuran sama di layar walau peta diperbesar
+  const susun = () => {
+    const lebar = peTa.clientWidth || 800, s = vb[2] / lebar, dekat = vb[2] < 300;
+    const taruh = (p, tampil) => {
+      p.g.style.display = tampil ? "" : "none";
+      p.g.setAttribute("transform", `translate(${p.x} ${p.y}) scale(${s})`);
+    };
+    peTa.setAttribute("viewBox", vb.join(" "));
+    pins.forEach(p => taruh(p, dekat ? diJabar(p.c) : !diJabar(p.c)));
+    taruh(grup, !dekat);
+  };
+  const lihat = tujuan => {
+    cancelAnimationFrame(anim);
+    const awal = vb, mulai = performance.now();
+    const gerak = t => {
+      const k = Math.max(0, Math.min(1, (t - mulai) / 500)), e = k * (2 - k);
+      vb = awal.map((v, i) => v + (tujuan[i] - v) * e);
+      susun();
+      if (k < 1) anim = requestAnimationFrame(gerak);
+    };
+    anim = requestAnimationFrame(gerak);
+    tombol.forEach(([b, v]) => b.classList.toggle("aktif", v === tujuan));
+  };
+  const pilih = c => {
+    aktif = c;
+    pins.forEach(p => p.g.classList.toggle("dipilih", p.c === c));
+    kartu.forEach(([k, x]) => k.classList.toggle("dipilih", x === c));
+    info_.replaceChildren(el("div", {}, el("strong", {}, c.nama), el("p", { class: "redup" }, c.wa)),
+      el("div", { class: "aksi" }, el("a", { class: "btn", href: wa(c.wa), target: "_blank", rel: "noopener" }, "WhatsApp"),
+        el("a", { href: c.peta, target: "_blank", rel: "noopener" }, "Buka Google Maps")));
+    lihat(diJabar(c) ? JABAR : SEMUA);
+  };
+
+  const tombol = [["Indonesia", SEMUA], ["Jawa Barat", JABAR]].map(([n, v]) => {
+    const b = el("button", { type: "button" }, n);
+    b.onclick = () => lihat(v);
+    return [b, v];
+  });
+  tombol[0][0].classList.add("aktif");
+  info_.append(el("p", { class: "redup" }, "Ketuk pin atau nama cabang untuk melihat kontak dan lokasi."));
+
+  const kartu = info.cabang.map(c => {
+    const b = el("button", { type: "button", class: "cabang-item" }, el("strong", {}, c.nama), el("span", { class: "redup" }, c.wa));
+    b.onclick = () => { pilih(c); peTa.scrollIntoView({ behavior: "smooth", block: "center" }); };
+    return [b, c];
+  });
+
+  new ResizeObserver(susun).observe(peTa);
+  return [el("section", { class: "wadah" }, el("h2", {}, "Cabang Kami"),
+    el("div", { class: "peta" }, el("div", { class: "sudut-peta" }, tombol.map(t => t[0])), peTa, info_),
+    el("div", { class: "cabang-daftar" }, kartu.map(k => k[0])))];
 }
 
 function rute() {
