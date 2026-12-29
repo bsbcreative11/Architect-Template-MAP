@@ -114,8 +114,29 @@ function galeri(dasar) {
 }
 
 function model3d(p, dasar) {
-  const box = el("div");
-  const m = el("model-viewer", { src: `${dasar}.glb`, alt: p.kode, "camera-controls": "", "auto-rotate": "", "shadow-intensity": "1" });
+  const box = el("div", { class: "tiga-d" });
+  const m = el("model-viewer", { src: `${dasar}.glb`, alt: p.kode, "camera-controls": "", "auto-rotate": "", "shadow-intensity": "1",
+    exposure: "1.5", "touch-action": "pan-y", "min-camera-orbit": "auto 0deg 1%", "min-field-of-view": "10deg" });
+  const sudut = el("div", { class: "sudut" });
+  // Panel panjang terlihat tipis kalau ditampilkan utuh, jadi awalnya didekatkan ke ujung profil
+  const lihat = (dekat, tombol) => {
+    const c = m.getBoundingBoxCenter(), d = m.getDimensions();
+    const [kecil, sedang, panjang] = [d.x, d.y, d.z].sort((a, b) => a - b);
+    const ramping = panjang > sedang * 4 && d.y === panjang;
+    m.cameraTarget = dekat && ramping ? `${c.x}m ${c.y - d.y / 2 + sedang}m ${c.z}m` : `${c.x}m ${c.y}m ${c.z}m`;
+    m.cameraOrbit = dekat && ramping ? `25deg 125deg ${sedang * 5}m` : "25deg 75deg 105%";
+    m.fieldOfView = "30deg";
+    [...sudut.children].forEach(b => b.classList.toggle("aktif", b === tombol));
+  };
+  [["Detail", true], ["Utuh", false]].forEach(([nama, dekat]) =>
+    sudut.append(el("button", { type: "button", onclick: e => lihat(dekat, e.currentTarget) }, nama)));
+  m.addEventListener("load", () => {
+    // hasil export SketchUp terlalu "metalik" sehingga warnanya gelap
+    m.model.materials.forEach(x => { x.pbrMetallicRoughness.setMetallicFactor(0); x.pbrMetallicRoughness.setRoughnessFactor(0.7); });
+    box.append(sudut);
+    lihat(true, sudut.firstChild);
+    m.jumpCameraToGoal();
+  });
   m.addEventListener("error", () => box.replaceChildren(el("div", { class: "gambar" }, "Model 3D menyusul")));
   box.append(m);
   return box;

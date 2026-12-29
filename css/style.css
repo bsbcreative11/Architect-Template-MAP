@@ -47,7 +47,11 @@ h3{color:var(--biru);margin-bottom:12px}
 .jejak a:hover{color:var(--oranye)}
 .detail{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:44px;align-items:start}
 .panggung{border-radius:20px;overflow:hidden;background:var(--abu)}
-.panggung .gambar,model-viewer{width:100%;aspect-ratio:1;border:0;display:flex}
+.panggung .gambar{width:100%;aspect-ratio:1;border:0;display:flex}
+model-viewer{display:block;width:100%;height:auto;aspect-ratio:1}
+.tiga-d .sudut{display:flex;justify-content:center;gap:8px;padding:10px}
+.sudut button{font:inherit;font-size:.9rem;padding:6px 18px;border-radius:999px;border:1px solid var(--garis);background:#fff;cursor:pointer}
+.sudut button.aktif{background:var(--biru);border-color:var(--biru);color:#fff}
 iframe{width:100%;aspect-ratio:16/9;border:0;display:flex}
 .tab{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .tab button{font:inherit;font-weight:500;padding:9px 20px;border-radius:999px;border:1px solid var(--garis);background:#fff;cursor:pointer}
