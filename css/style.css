@@ -144,3 +144,4 @@ html:has(.popup-peta[open]){overflow:hidden}
 .judul-kelompok h3{color:var(--biru);margin:0}
 .judul-kelompok span{font-size:.9rem}
 .kelompok:first-child{margin-top:28px}
+.tab[hidden]{display:none}

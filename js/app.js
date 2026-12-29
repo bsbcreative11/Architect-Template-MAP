@@ -172,17 +172,18 @@ function produk(id, kode) {
   if (!p) return katalog();
   const panggung = el("div", { class: "panggung" }), tab = el("div", { class: "tab" });
   const video = p.video || k.video, dasar = berkas(k, p);
-  [["Foto", () => galeri(dasar)], ["Model 3D", () => model3d(p, dasar)], video && ["Video", () => youtube(video)]].filter(Boolean)
+  [["Foto", () => galeri(dasar)], !k.hanyaFoto && ["Model 3D", () => model3d(p, dasar)], video && ["Video", () => youtube(video)]].filter(Boolean)
     .forEach(([nama, buat]) => tab.append(el("button", { type: "button", onclick: e => {
       [...tab.children].forEach(b => b.classList.toggle("aktif", b === e.currentTarget));
       panggung.replaceChildren(buat());
     } }, nama)));
   tab.firstChild.click();
+  tab.hidden = tab.children.length < 2;
 
   const spek = { Kode: p.kode, Kategori: k.nama, Penggunaan: k.area, ...p.spesifikasi };
   const blok = (judul, isi) => el("div", { class: "blok" }, el("h3", {}, judul), isi);
   const daftar = arr => arr.length && el("div", { class: "tag" }, arr.map(t => el("span", {}, t)));
-  const contoh = bisaZoom(jpgPng(`${dasar}-tekstur`), "Tekstur menyusul", "tekstur");
+  const contoh = !k.hanyaFoto && bisaZoom(jpgPng(`${dasar}-tekstur`), "Tekstur menyusul", "tekstur");
   // gambar khusus per produk; kalau tidak ada, pakai gambar kategori
   const struktur = bisaZoom([...jpgPng(`${dasar}-struktur`), ...jpgPng(`assets/${k.id}/struktur`)], "Gambar struktur menyusul", "struktur");
   const lain = k.produk.filter(x => x !== p).slice(0, 4);
@@ -190,7 +191,7 @@ function produk(id, kode) {
   return [el("section", { class: "wadah" },
     el("p", { class: "jejak" }, el("a", { href: "#/katalog" }, "Katalog"), " / ", el("a", { href: `#/kategori/${k.id}` }, k.nama), " / " + p.kode),
     el("div", { class: "detail" },
-      el("div", {}, panggung, tab, el("div", { class: "berkas" }, blok("Tekstur", contoh), blok("Download", unduhan(dasar, slug(p.kode))))),
+      el("div", {}, panggung, tab, !k.hanyaFoto && el("div", { class: "berkas" }, blok("Tekstur", contoh), blok("Download", unduhan(dasar, slug(p.kode))))),
       el("div", {}, el("div", { class: "judul" }, merek(k), el("span", { class: "label" }, k.nama), el("h1", {}, p.nama), el("p", { class: "redup" }, p.kode)),
         blok("Deskripsi", el("p", {}, p.deskripsi || k.deskripsi)),
         blok("Spesifikasi", el("table", {}, el("tbody", {}, Object.entries(spek).map(([a, b]) => el("tr", {}, el("td", {}, a), el("td", {}, b)))))),

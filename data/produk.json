@@ -2,6 +2,7 @@
  "kategori": [
   {
    "id": "pvc-foam-board",
+   "hanyaFoto": true,
    "nama": "PVC Foam Board",
    "area": "Interior",
    "deskripsi": "Lembaran PVC anti rayap dan tahan air untuk furnitur, partisi, reklame, dan ukiran CNC.",
