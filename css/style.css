@@ -139,3 +139,8 @@ html:has(.popup-peta[open]){overflow:hidden}
 .popup-peta::backdrop{touch-action:none}
 .peta svg.diperbesar{cursor:zoom-out}
 .peta .petunjuk{color:#ffffffb3;font-size:.8rem;text-align:center;padding:6px 0 10px}
+.kelompok{margin-bottom:34px}
+.judul-kelompok{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border-bottom:2px solid var(--garis);padding-bottom:8px;margin-bottom:16px}
+.judul-kelompok h3{color:var(--biru);margin:0}
+.judul-kelompok span{font-size:.9rem}
+.kelompok:first-child{margin-top:28px}

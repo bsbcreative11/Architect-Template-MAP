@@ -78,13 +78,38 @@ function beranda() {
   ];
 }
 
+// Di halaman kategori, produk dikelompokkan menurut ukuran
+const namaTipe = daftar => {
+  const tipe = new Set(daftar.map(p => {
+    const huruf = p.kode.match(/ ([A-Z])$/), angka = p.kode.match(/ (\d{3,4})$/);
+    return huruf ? huruf[1] : angka ? String(Math.floor(angka[1] / 100) * 100) : "";
+  }));
+  const [t] = tipe;
+  return tipe.size === 1 && t ? `Tipe ${t}` : "";
+};
+const perUkuran = (k, produk) => {
+  const grup = new Map();
+  produk.forEach(p => {
+    const kunci = JSON.stringify(p.spesifikasi || {});
+    grup.set(kunci, [...(grup.get(kunci) || []), p]);
+  });
+  return [...grup.values()].map(daftar => {
+    const ukuran = Object.entries(daftar[0].spesifikasi || {}).map(([a, b]) => `${a} ${b}`).join(" \u00b7 ");
+    const tipe = namaTipe(daftar);
+    return el("div", { class: "kelompok" },
+      el("div", { class: "judul-kelompok" }, tipe && el("h3", {}, tipe), el("span", { class: "redup" }, ukuran)),
+      el("div", { class: "grid" }, daftar.map(p => kartuProduk(k, p))));
+  });
+};
+
 function katalog(id) {
   const k = data.kategori.find(x => x.id === id);
-  const grid = el("div", { class: "grid" });
+  const bertipe = k && new Set(k.produk.map(p => JSON.stringify(p.spesifikasi || {}))).size > 1;
+  const grid = el("div", { class: bertipe ? "" : "grid" });
+  const cocok = (c, p) => `${p.kode} ${p.nama} ${c.nama}`.toLowerCase().includes(cari.toLowerCase());
   const isi = () => {
-    const q = cari.toLowerCase();
-    const hasil = (k ? [k] : data.kategori).flatMap(c => c.produk
-      .filter(p => `${p.kode} ${p.nama} ${c.nama}`.toLowerCase().includes(q)).map(p => kartuProduk(c, p)));
+    const hasil = bertipe ? perUkuran(k, k.produk.filter(p => cocok(k, p)))
+      : (k ? [k] : data.kategori).flatMap(c => c.produk.filter(p => cocok(c, p)).map(p => kartuProduk(c, p)));
     grid.replaceChildren(...(hasil.length ? hasil : [el("p", {}, "Produk tidak ditemukan.")]));
   };
   const input = el("input", { type: "search", placeholder: "Cari kode atau warna…", "aria-label": "Cari produk", value: cari, oninput: e => { cari = e.target.value; isi(); } });
