@@ -245,9 +245,14 @@ function cabang() {
       p.g.setAttribute("transform", `translate(${p.x} ${p.y}) scale(${s})`);
     };
     peTa.setAttribute("viewBox", vb.join(" "));
+    peTa.classList.toggle("diperbesar", dekat);
+    petunjuk.hidden = !dekat;
     pins.forEach(p => taruh(p, dekat ? diJabar(p.c) : !diJabar(p.c)));
     taruh(grup, !dekat);
   };
+  const petunjuk = el("p", { class: "petunjuk" }, "Ketuk area kosong di peta untuk kembali");
+  petunjuk.hidden = true;
+  peTa.addEventListener("click", e => !e.target.closest(".pin") && vb[2] < 300 && lihat(SEMUA));
   const lihat = tujuan => {
     cancelAnimationFrame(anim);
     const awal = vb, mulai = performance.now();
@@ -287,7 +292,7 @@ function cabang() {
 
   new ResizeObserver(susun).observe(peTa);
   return [el("section", { class: "wadah" }, el("h2", {}, "Cabang Kami"),
-    el("div", { class: "peta" }, el("div", { class: "sudut-peta" }, tombol.map(t => t[0])), peTa, info_),
+    el("div", { class: "peta" }, el("div", { class: "sudut-peta" }, tombol.map(t => t[0])), peTa, petunjuk, info_),
     el("div", { class: "cabang-daftar" }, kartu.map(k => k[0])))];
 }
 

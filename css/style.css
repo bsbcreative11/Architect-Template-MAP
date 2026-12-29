@@ -134,3 +134,8 @@ button.struktur img{object-fit:contain;background:#fff}
 .popup-peta .tutup{font-size:1.6rem;line-height:1;width:36px;height:36px;border-radius:50%;border:1px solid var(--garis);background:#fff;cursor:pointer}
 .popup-peta iframe{display:block;width:100%;height:min(460px,60vh);border:0;background:var(--abu)}
 .popup-peta .aksi{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 16px}
+html:has(.popup-peta[open]){overflow:hidden}
+.popup-peta{overscroll-behavior:contain}
+.popup-peta::backdrop{touch-action:none}
+.peta svg.diperbesar{cursor:zoom-out}
+.peta .petunjuk{color:#ffffffb3;font-size:.8rem;text-align:center;padding:6px 0 10px}
