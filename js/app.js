@@ -190,6 +190,28 @@ const SEMUA = [0, 0, 950, 370], JABAR = [228, 249, 76, 36];
 // posisi tulisan nama agar tidak saling menimpa: [x, y, rata]
 const LABEL = { Bekasi: [-13, -18, "end"], Jonggol: [13, -8, "start"], Bandung: [0, 18, "middle"], Cirebon: [0, -38, "middle"] };
 
+// popup Google Maps; peta baru dimuat saat popup dibuka
+function bukaPeta(c) {
+  const d = el("dialog", { class: "popup-peta", "aria-label": `Peta cabang ${c.nama}` });
+  const tutup = el("button", { type: "button", class: "tutup", "aria-label": "Tutup" }, "\u00d7");
+  tutup.onclick = () => d.close();
+  d.append(el("div", { class: "kepala" }, el("strong", {}, `Cabang ${c.nama}`), tutup),
+    el("iframe", { src: c.embed, title: `Google Maps ${c.nama}`, allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin" }),
+    el("div", { class: "aksi" }, el("a", { class: "btn", href: wa(c.wa), target: "_blank", rel: "noopener" }, "WhatsApp"),
+      el("a", { href: c.peta, target: "_blank", rel: "noopener" }, "Petunjuk arah di Google Maps")));
+  const hapus = () => d.remove();
+  d.addEventListener("close", hapus);
+  d.addEventListener("click", e => e.target === d && d.close());
+  addEventListener("hashchange", () => d.close(), { once: true });
+  document.body.append(d);
+  d.showModal();
+}
+const tombolPeta = c => {
+  const b = el("button", { type: "button", class: "tautan" }, "Lihat peta");
+  b.onclick = () => bukaPeta(c);
+  return b;
+};
+
 function cabang() {
   const diJabar = c => c.lon > 106 && c.lon < 109 && c.lat < -5.8;
   const peTa = svg("svg", { viewBox: SEMUA.join(" "), role: "img", "aria-label": "Peta lokasi cabang di Indonesia" });
@@ -244,8 +266,9 @@ function cabang() {
     kartu.forEach(([k, x]) => k.classList.toggle("dipilih", x === c));
     info_.replaceChildren(el("div", {}, el("strong", {}, c.nama), el("p", { class: "redup" }, c.wa)),
       el("div", { class: "aksi" }, el("a", { class: "btn", href: wa(c.wa), target: "_blank", rel: "noopener" }, "WhatsApp"),
-        el("a", { href: c.peta, target: "_blank", rel: "noopener" }, "Buka Google Maps")));
+        tombolPeta(c)));
     lihat(diJabar(c) ? JABAR : SEMUA);
+    bukaPeta(c);
   };
 
   const tombol = [["Indonesia", SEMUA], ["Jawa Barat", JABAR]].map(([n, v]) => {
@@ -258,7 +281,7 @@ function cabang() {
 
   const kartu = info.cabang.map(c => {
     const b = el("button", { type: "button", class: "cabang-item" }, el("strong", {}, c.nama), el("span", { class: "redup" }, c.wa));
-    b.onclick = () => { pilih(c); peTa.scrollIntoView({ behavior: "smooth", block: "center" }); };
+    b.onclick = () => pilih(c);
     return [b, c];
   });
 

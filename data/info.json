@@ -5,45 +5,51 @@
  "cabang": [
   {
    "nama": "Bekasi",
-   "lat": -6.24,
-   "lon": 106.99,
+   "lat": -6.2761,
+   "lon": 106.9454,
    "wa": "081295197808",
-   "peta": "https://maps.app.goo.gl/j4ACUsiN5kGf131Z8"
+   "peta": "https://maps.app.goo.gl/j4ACUsiN5kGf131Z8",
+   "embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3459.839864020593!2d106.94536339999999!3d-6.276089600000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698d33880d885d%3A0x9950f5c832f0bfae!2sMaju%20Abadi%20Perkasa%20(PVC%20Foam%20Board%2C%20Wall%20Panel%2C%20WPC%20Decking%2C%20Lantai%20Vinyl%20dll)!5e1!3m2!1sid!2sjp!4v1798526596902!5m2!1sid!2sjp"
   },
   {
    "nama": "Bandung",
-   "lat": -6.91,
-   "lon": 107.61,
+   "lat": -6.9135,
+   "lon": 107.5826,
    "wa": "085282228080",
-   "peta": "https://maps.app.goo.gl/mHufyfLJyk8qgfT46"
+   "peta": "https://maps.app.goo.gl/mHufyfLJyk8qgfT46",
+   "embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3455.392965668113!2d107.58257970000001!3d-6.9134677!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e76f089df959%3A0xcc1b70e13e36ef93!2sMAP%20Shop%20(Cabang%20Bandung)!5e1!3m2!1sid!2sjp!4v1798526626693!5m2!1sid!2sjp"
   },
   {
    "nama": "Cirebon",
-   "lat": -6.73,
-   "lon": 108.55,
+   "lat": -6.7426,
+   "lon": 108.3915,
    "wa": "08131743460",
-   "peta": "https://maps.app.goo.gl/QKTXPB7vVEgKnUB4A"
+   "peta": "https://maps.app.goo.gl/QKTXPB7vVEgKnUB4A",
+   "embed": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d221224.12752240416!2d108.3914978!3d-6.7426095!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f1ddb640c6601%3A0x61cd0948810e3a39!2sPVC%20Murah%20Cirebon!5e1!3m2!1sid!2sjp!4v1798526649031!5m2!1sid!2sjp"
   },
   {
    "nama": "Jonggol",
-   "lat": -6.47,
-   "lon": 107.06,
+   "lat": -6.471,
+   "lon": 107.0404,
    "wa": "085286706630",
-   "peta": "https://maps.app.goo.gl/m6zpbqPDHdXdDDHu7"
+   "peta": "https://maps.app.goo.gl/m6zpbqPDHdXdDDHu7",
+   "embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3458.5255560929313!2d107.0404279!3d-6.4709805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69bdeb3d330ba1%3A0x7d0283237dc2a389!2sPANELLO%20PANEL!5e1!3m2!1sid!2sjp!4v1798526678335!5m2!1sid!2sjp"
   },
   {
    "nama": "Tarakan",
-   "lat": 3.31,
-   "lon": 117.59,
+   "lat": 3.302,
+   "lon": 117.6065,
    "wa": "082277775158",
-   "peta": "https://maps.app.goo.gl/EYY8Bm5sHFw1srBy8"
+   "peta": "https://maps.app.goo.gl/EYY8Bm5sHFw1srBy8",
+   "embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3474.922390306996!2d117.6065408!3d3.3019576!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32138b6d5ff6dff3%3A0xd2cfcad029a481fd!2sSidoDadi%20Steel!5e1!3m2!1sid!2sjp!4v1798526718126!5m2!1sid!2sjp"
   },
   {
    "nama": "Jambi",
-   "lat": -1.61,
-   "lon": 103.61,
+   "lat": -1.6206,
+   "lon": 103.6181,
    "wa": "08117429899",
-   "peta": "https://maps.app.goo.gl/f9118nbBkR5VQQjv8"
+   "peta": "https://maps.app.goo.gl/f9118nbBkR5VQQjv8",
+   "embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3479.3086444488486!2d103.6180729!3d-1.6205964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e2589f05ab7ceef%3A0x689f849506028ff5!2sPT.%20Bintang%20Baru%20Sejahtera!5e1!3m2!1sid!2sjp!4v1798526749206!5m2!1sid!2sjp"
   }
  ],
  "sosial": {
