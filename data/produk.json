@@ -1588,7 +1588,27 @@
       "Panjang": "290 cm",
       "Tebal": "2,5 cm"
      }
-    },
+    }
+   ],
+   "keunggulan": [
+    "Tampilan serat alami",
+    "Campuran serat kayu dan plastik"
+   ],
+   "aplikasi": [
+    "Teras",
+    "Balkon",
+    "Area kolam"
+   ],
+   "logo": "deck",
+   "grup": "Eksterior"
+  },
+  {
+   "id": "list-outdoor",
+   "nama": "List Outdoor",
+   "area": "Eksterior",
+   "deskripsi": "List untuk area luar ruangan.",
+   "video": "",
+   "produk": [
     {
      "kode": "WS 01",
      "nama": "Dark Brown",
@@ -1640,15 +1660,8 @@
      }
     }
    ],
-   "keunggulan": [
-    "Tampilan serat alami",
-    "Campuran serat kayu dan plastik"
-   ],
-   "aplikasi": [
-    "Teras",
-    "Balkon",
-    "Area kolam"
-   ],
+   "keunggulan": [],
+   "aplikasi": [],
    "logo": "deck",
    "grup": "Eksterior"
   }
