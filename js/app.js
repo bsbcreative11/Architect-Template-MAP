@@ -10,6 +10,7 @@ const slug = kode => kode.trim().replace(/\s+/g, "-");
 const wa = (no, pesan) => "https://wa.me/62" + no.replace(/^0/, "") + (pesan ? "?text=" + encodeURIComponent(pesan) : "");
 const youtube = id => el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + id, title: "Video", allowfullscreen: "" });
 let data, info, cari = "";
+const TAMPILKAN_STUDIO = false; // Studio 3D disembunyikan (menu juga "hidden" di index.html)
 
 function gambar(sumber, teks, tag = "span", attr = {}) {
   const box = el(tag, { class: "gambar", ...attr }), img = el("img", { alt: teks, loading: "lazy" });
@@ -194,7 +195,7 @@ function produk(id, kode) {
     el("div", { class: "detail" },
       el("div", {}, panggung, tab, !k.hanyaFoto && el("div", { class: "berkas" }, blok("Tekstur", contoh), blok("Download", unduhan(dasar, slug(p.kode))))),
       el("div", {}, el("div", { class: "judul" }, merek(k), el("span", { class: "label" }, k.nama), el("h1", {}, p.nama), el("p", { class: "redup" }, p.kode)),
-        bisaStudio(k, p) && el("div", { class: "blok" }, el("a", { class: "btn garis", href: `#/studio/${slug(p.kode)}` }, "Lihat terpasang di Studio 3D")),
+        TAMPILKAN_STUDIO && bisaStudio(k, p) && el("div", { class: "blok" }, el("a", { class: "btn garis", href: `#/studio/${slug(p.kode)}` }, "Lihat terpasang di Studio 3D")),
         blok("Deskripsi", el("p", {}, p.deskripsi || k.deskripsi)),
         blok("Spesifikasi", el("table", {}, el("tbody", {}, Object.entries(spek).map(([a, b]) => el("tr", {}, el("td", {}, a), el("td", {}, b)))))),
         blok("Gambar Struktur", struktur),
