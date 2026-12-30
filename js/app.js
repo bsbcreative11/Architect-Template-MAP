@@ -123,15 +123,16 @@ function katalog(id) {
 
 function galeri(dasar) {
   const utama = el("div"), strip = el("div", { class: "thumb" });
-  const semua = [`${dasar}.jpg`, ...[2, 3, 4].map(n => `${dasar}-${n}.jpg`)];
-  const pilih = (src, tombol) => { utama.replaceChildren(gambar([src], "Foto menyusul")); [...strip.children].forEach(b => b.classList.toggle("aktif", b === tombol)); };
+  const semua = [dasar, ...[2, 3, 4].map(n => `${dasar}-${n}`)];
+  const pilih = (src, tombol) => { utama.replaceChildren(gambar(jpgPng(src), "Foto menyusul")); [...strip.children].forEach(b => b.classList.toggle("aktif", b === tombol)); };
   semua.forEach((src, i) => {
     // thumbnail hanya muncul kalau file fotonya ada
     const img = el("img", { alt: `Foto ${i + 1}` });
     const b = el("button", { type: "button", hidden: "" }, el("span", { class: "gambar" }, img));
     b.onclick = () => pilih(src, b);
     img.onload = () => b.removeAttribute("hidden");
-    img.src = src;
+    img.onerror = () => { img.onerror = null; img.src = `${src}.png`; };
+    img.src = `${src}.jpg`;
     strip.append(b);
   });
   pilih(semua[0], strip.firstChild);
