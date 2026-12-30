@@ -194,6 +194,7 @@ function produk(id, kode) {
     el("div", { class: "detail" },
       el("div", {}, panggung, tab, !k.hanyaFoto && el("div", { class: "berkas" }, blok("Tekstur", contoh), blok("Download", unduhan(dasar, slug(p.kode))))),
       el("div", {}, el("div", { class: "judul" }, merek(k), el("span", { class: "label" }, k.nama), el("h1", {}, p.nama), el("p", { class: "redup" }, p.kode)),
+        bisaStudio(k, p) && el("div", { class: "blok" }, el("a", { class: "btn garis", href: `#/studio/${slug(p.kode)}` }, "Lihat terpasang di Studio 3D")),
         blok("Deskripsi", el("p", {}, p.deskripsi || k.deskripsi)),
         blok("Spesifikasi", el("table", {}, el("tbody", {}, Object.entries(spek).map(([a, b]) => el("tr", {}, el("td", {}, a), el("td", {}, b)))))),
         blok("Gambar Struktur", struktur),
@@ -325,7 +326,7 @@ function cabang() {
 
 function rute() {
   const [hal = "", a, b] = location.hash.replace(/^#\//, "").split("/");
-  const isi = hal === "katalog" ? katalog() : hal === "kategori" ? katalog(a) : hal === "produk" ? produk(a, b) : hal === "cabang" ? cabang() : beranda();
+  const isi = hal === "katalog" ? katalog() : hal === "kategori" ? katalog(a) : hal === "produk" ? produk(a, b) : hal === "studio" ? studio(a) : hal === "cabang" ? cabang() : beranda();
   $("#app").replaceChildren(...isi.filter(Boolean));
   document.querySelectorAll("nav a").forEach(n => n.classList.toggle("aktif", n.hash === (["kategori", "produk"].includes(hal) ? "#/katalog" : "#/" + hal)));
   scrollTo(0, 0);
